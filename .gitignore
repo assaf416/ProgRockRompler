@@ -1,0 +1,14 @@
+# Large audio / soundfont assets — not tracked in git
+sf2/
+sf2_wav/
+
+# CMake build trees
+rompler/build*/
+rompler/build-*/
+
+# Common IDE / OS cruft
+.DS_Store
+*.swp
+*.swo
+__pycache__/
+.claude/

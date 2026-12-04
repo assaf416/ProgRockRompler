@@ -1,0 +1,5 @@
+// Gong  (bank 0, program 1)
+<control>
+default_path=../../sf2_wav/Mellotron/
+
+<region> lokey=60 hikey=60 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=no_loop sample=140_Gong.wav

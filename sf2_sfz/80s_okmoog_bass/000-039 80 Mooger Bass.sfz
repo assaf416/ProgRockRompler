@@ -1,0 +1,9 @@
+// 80 Mooger Bass  (bank 0, program 39)
+<control>
+default_path=../../sf2_wav/80s_okmoog_bass/
+
+<region> lokey=32 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=no_loop ampeg_release=0.75 sample=000_80sbassmoggy 036.wav
+<region> lokey=48 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=no_loop ampeg_release=0.75 sample=004_80sbassmoggy 048.wav
+<region> lokey=55 hikey=127 lovel=0 hivel=127 pitch_keycenter=55 loop_mode=no_loop ampeg_release=0.75 sample=006_80sbassmoggy 055.wav
+<region> lokey=0 hikey=31 lovel=0 hivel=127 pitch_keycenter=31 loop_mode=no_loop ampeg_release=0.75 sample=008_80sbassmoggy 031.wav
+<region> lokey=43 hikey=47 lovel=0 hivel=127 pitch_keycenter=43 loop_mode=no_loop ampeg_release=0.75 sample=002_80sbassmoggy 043.wav

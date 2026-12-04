@@ -1,0 +1,23 @@
+// Synth Brass 1  (bank 0, program 62)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=3313 loop_end=4414 ampeg_release=1.455 sample=000_Brasssy 2 B.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=2594 loop_end=3691 ampeg_release=0.946 sample=001_Brasssy 1 A.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=23311 loop_end=23488 ampeg_release=0.003 sample=002_Trumpet A.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=19122 loop_end=19310 ampeg_release=0.003 sample=003_Trumpet A-1.wav
+<region> lokey=0 hikey=46 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=29379 loop_end=60943 ampeg_release=0.599 sample=004_RD50SB 37.wav
+<region> lokey=47 hikey=58 lovel=0 hivel=127 pitch_keycenter=47 tune=-6 loop_mode=loop_continuous loop_start=36054 loop_end=142369 ampeg_release=0.599 sample=005_RD50SB 48.wav
+<region> lokey=59 hikey=66 lovel=0 hivel=127 pitch_keycenter=59 tune=-6 loop_mode=loop_continuous loop_start=31607 loop_end=64764 ampeg_release=0.599 sample=006_RD50SB 60.wav
+<region> lokey=67 hikey=127 lovel=0 hivel=127 pitch_keycenter=67 tune=-6 loop_mode=loop_continuous loop_start=33860 loop_end=60177 ampeg_release=0.599 sample=007_RD50SB 68.wav
+<region> lokey=0 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=48254 loop_end=56350 ampeg_release=0.2 sample=008_synth Brass 000.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=30330 loop_end=52260 ampeg_release=0.2 sample=009_synth Brass 001.wav
+<region> lokey=55 hikey=67 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=17128 loop_end=52808 ampeg_release=0.2 sample=010_synth Brass 002.wav
+<region> lokey=68 hikey=80 lovel=0 hivel=127 pitch_keycenter=74 loop_mode=loop_continuous loop_start=20163 loop_end=38521 ampeg_release=0.2 sample=011_synth Brass 003.wav
+<region> lokey=81 hikey=91 lovel=0 hivel=127 pitch_keycenter=86 loop_mode=loop_continuous loop_start=9846 loop_end=18836 ampeg_release=0.2 sample=012_synth Brass 004.wav
+<region> lokey=92 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=7581 loop_end=12922 ampeg_release=0.2 sample=013_synth Brass 005.wav
+<region> lokey=0 hikey=46 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=29379 loop_end=60943 ampeg_release=0.599 sample=004_RD50SB 37.wav
+<region> lokey=47 hikey=58 lovel=0 hivel=127 pitch_keycenter=47 loop_mode=loop_continuous loop_start=36054 loop_end=142369 ampeg_release=0.599 sample=005_RD50SB 48.wav
+<region> lokey=59 hikey=66 lovel=0 hivel=127 pitch_keycenter=59 loop_mode=loop_continuous loop_start=31607 loop_end=64764 ampeg_release=0.599 sample=006_RD50SB 60.wav
+<region> lokey=67 hikey=127 lovel=0 hivel=127 pitch_keycenter=67 loop_mode=loop_continuous loop_start=33860 loop_end=60177 ampeg_release=0.599 sample=007_RD50SB 68.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=3313 loop_end=4414 ampeg_release=1.455 sample=000_Brasssy 2 B.wav

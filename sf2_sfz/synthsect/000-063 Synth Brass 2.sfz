@@ -1,0 +1,59 @@
+// Synth Brass 2  (bank 0, program 63)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=49 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=45882 loop_end=151390 ampeg_attack=0.08 ampeg_release=0.2 sample=187_Synth Brass 2 000.wav
+<region> lokey=50 hikey=55 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=loop_continuous loop_start=44723 loop_end=81963 ampeg_attack=0.08 ampeg_release=0.2 sample=188_Synth Brass 2 001.wav
+<region> lokey=56 hikey=60 lovel=0 hivel=127 pitch_keycenter=59 loop_mode=loop_continuous loop_start=45969 loop_end=72480 ampeg_attack=0.08 ampeg_release=0.2 sample=189_Synth Brass 2 002.wav
+<region> lokey=61 hikey=65 lovel=0 hivel=127 pitch_keycenter=64 loop_mode=loop_continuous loop_start=29302 loop_end=49163 ampeg_attack=0.08 ampeg_release=0.2 sample=190_Synth Brass 2 003.wav
+<region> lokey=66 hikey=70 lovel=0 hivel=127 pitch_keycenter=69 loop_mode=loop_continuous loop_start=29629 loop_end=59334 ampeg_attack=0.08 ampeg_release=0.2 sample=191_Synth Brass 2 004.wav
+<region> lokey=71 hikey=75 lovel=0 hivel=127 pitch_keycenter=74 loop_mode=loop_continuous loop_start=27789 loop_end=38840 ampeg_attack=0.08 ampeg_release=0.2 sample=192_Synth Brass 2 005.wav
+<region> lokey=76 hikey=80 lovel=0 hivel=127 pitch_keycenter=79 loop_mode=loop_continuous loop_start=27537 loop_end=44208 ampeg_attack=0.08 ampeg_release=0.2 sample=193_Synth Brass 2 006.wav
+<region> lokey=81 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=18295 loop_end=30742 ampeg_attack=0.08 ampeg_release=0.2 sample=194_Synth Brass 2 007.wav
+<region> lokey=12 hikey=39 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=37517 loop_end=138476 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=195_Synth Brass C2.wav
+<region> lokey=40 hikey=47 lovel=0 hivel=127 pitch_keycenter=45 loop_mode=loop_continuous loop_start=80767 loop_end=142679 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=196_Synth Brass A2.wav
+<region> lokey=48 hikey=57 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=loop_continuous loop_start=62811 loop_end=99415 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=197_Synth Brass F3.wav
+<region> lokey=58 hikey=65 lovel=0 hivel=127 pitch_keycenter=62 loop_mode=loop_continuous loop_start=67732 loop_end=93479 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=198_Synth Brass D4.wav
+<region> lokey=66 hikey=74 lovel=0 hivel=127 pitch_keycenter=71 loop_mode=loop_continuous loop_start=35127 loop_end=71770 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=199_Synth Brass B4.wav
+<region> lokey=75 hikey=83 lovel=0 hivel=127 pitch_keycenter=79 loop_mode=loop_continuous loop_start=36854 loop_end=52258 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=200_Synth Brass G5.wav
+<region> lokey=84 hikey=94 lovel=0 hivel=127 pitch_keycenter=88 loop_mode=loop_continuous loop_start=38927 loop_end=57181 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=201_Synth Brass E6.wav
+<region> lokey=95 hikey=108 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=36151 loop_end=44832 volume=-30 ampeg_sustain=50.119 ampeg_release=1.1 sample=202_Synth Brass C7.wav
+<region> lokey=12 hikey=39 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=37517 loop_end=138476 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=195_Synth Brass C2.wav
+<region> lokey=40 hikey=47 lovel=0 hivel=127 pitch_keycenter=45 loop_mode=loop_continuous loop_start=80767 loop_end=142679 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=196_Synth Brass A2.wav
+<region> lokey=48 hikey=57 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=loop_continuous loop_start=62811 loop_end=99415 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=197_Synth Brass F3.wav
+<region> lokey=58 hikey=65 lovel=0 hivel=127 pitch_keycenter=62 loop_mode=loop_continuous loop_start=67732 loop_end=93479 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=198_Synth Brass D4.wav
+<region> lokey=66 hikey=74 lovel=0 hivel=127 pitch_keycenter=71 loop_mode=loop_continuous loop_start=35127 loop_end=71770 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=199_Synth Brass B4.wav
+<region> lokey=75 hikey=83 lovel=0 hivel=127 pitch_keycenter=79 loop_mode=loop_continuous loop_start=36854 loop_end=52258 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=200_Synth Brass G5.wav
+<region> lokey=84 hikey=94 lovel=0 hivel=127 pitch_keycenter=88 loop_mode=loop_continuous loop_start=38927 loop_end=57181 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=201_Synth Brass E6.wav
+<region> lokey=95 hikey=108 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=36151 loop_end=44832 volume=-30 ampeg_sustain=50.119 ampeg_release=1.1 sample=202_Synth Brass C7.wav
+<region> lokey=0 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=27580 loop_end=35302 ampeg_attack=0.1 ampeg_release=1.234 sample=203_anabrass m1(1) 000.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=13931 loop_end=42908 ampeg_attack=0.1 ampeg_release=1.234 sample=204_anabrass m1(1) 001.wav
+<region> lokey=67 hikey=79 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=17680 loop_end=31751 ampeg_attack=0.1 ampeg_release=1.234 sample=205_anabrass m1(1) 002.wav
+<region> lokey=80 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=8984 loop_end=30172 ampeg_attack=0.1 ampeg_release=1.234 sample=206_anabrass m1(1) 003.wav
+<region> lokey=91 hikey=102 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=12456 loop_end=30086 ampeg_attack=0.1 ampeg_release=1.234 sample=207_anabrass m1(1) 004.wav
+<region> lokey=103 hikey=115 lovel=0 hivel=127 pitch_keycenter=108 loop_mode=loop_continuous loop_start=6477 loop_end=18108 ampeg_attack=0.1 ampeg_release=1.234 sample=208_anabrass m1(1) 005.wav
+<region> lokey=14 hikey=107 lovel=0 hivel=127 pitch_keycenter=69 tune=26 loop_mode=loop_continuous loop_start=30581 loop_end=30682 volume=-16 ampeg_attack=0.05 ampeg_release=2.299 fil_type=lpf_2p cutoff=7998.767 sample=209_noname00101.wav
+<region> lokey=12 hikey=39 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=37517 loop_end=138476 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=195_Synth Brass C2.wav
+<region> lokey=40 hikey=47 lovel=0 hivel=127 pitch_keycenter=45 loop_mode=loop_continuous loop_start=80767 loop_end=142679 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=196_Synth Brass A2.wav
+<region> lokey=48 hikey=57 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=loop_continuous loop_start=62811 loop_end=99415 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=197_Synth Brass F3.wav
+<region> lokey=58 hikey=65 lovel=0 hivel=127 pitch_keycenter=62 loop_mode=loop_continuous loop_start=67732 loop_end=93479 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=198_Synth Brass D4.wav
+<region> lokey=66 hikey=74 lovel=0 hivel=127 pitch_keycenter=71 loop_mode=loop_continuous loop_start=35127 loop_end=71770 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=199_Synth Brass B4.wav
+<region> lokey=75 hikey=83 lovel=0 hivel=127 pitch_keycenter=79 loop_mode=loop_continuous loop_start=36854 loop_end=52258 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=200_Synth Brass G5.wav
+<region> lokey=84 hikey=94 lovel=0 hivel=127 pitch_keycenter=88 loop_mode=loop_continuous loop_start=38927 loop_end=57181 volume=-29 ampeg_sustain=50.119 ampeg_release=1.1 sample=201_Synth Brass E6.wav
+<region> lokey=95 hikey=108 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=36151 loop_end=44832 volume=-30 ampeg_sustain=50.119 ampeg_release=1.1 sample=202_Synth Brass C7.wav
+<region> lokey=0 hikey=49 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=45882 loop_end=151390 ampeg_attack=0.08 ampeg_release=0.2 sample=187_Synth Brass 2 000.wav
+<region> lokey=50 hikey=55 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=loop_continuous loop_start=44723 loop_end=81963 ampeg_attack=0.08 ampeg_release=0.2 sample=188_Synth Brass 2 001.wav
+<region> lokey=56 hikey=60 lovel=0 hivel=127 pitch_keycenter=59 loop_mode=loop_continuous loop_start=45969 loop_end=72480 ampeg_attack=0.08 ampeg_release=0.2 sample=189_Synth Brass 2 002.wav
+<region> lokey=61 hikey=65 lovel=0 hivel=127 pitch_keycenter=64 loop_mode=loop_continuous loop_start=29302 loop_end=49163 ampeg_attack=0.08 ampeg_release=0.2 sample=190_Synth Brass 2 003.wav
+<region> lokey=66 hikey=70 lovel=0 hivel=127 pitch_keycenter=69 loop_mode=loop_continuous loop_start=29629 loop_end=59334 ampeg_attack=0.08 ampeg_release=0.2 sample=191_Synth Brass 2 004.wav
+<region> lokey=71 hikey=75 lovel=0 hivel=127 pitch_keycenter=74 loop_mode=loop_continuous loop_start=27789 loop_end=38840 ampeg_attack=0.08 ampeg_release=0.2 sample=192_Synth Brass 2 005.wav
+<region> lokey=76 hikey=80 lovel=0 hivel=127 pitch_keycenter=79 loop_mode=loop_continuous loop_start=27537 loop_end=44208 ampeg_attack=0.08 ampeg_release=0.2 sample=193_Synth Brass 2 006.wav
+<region> lokey=81 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=18295 loop_end=30742 ampeg_attack=0.08 ampeg_release=0.2 sample=194_Synth Brass 2 007.wav
+<region> lokey=0 hikey=49 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=45882 loop_end=151390 ampeg_attack=0.08 ampeg_release=0.2 sample=187_Synth Brass 2 000.wav
+<region> lokey=50 hikey=55 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=loop_continuous loop_start=44723 loop_end=81963 ampeg_attack=0.08 ampeg_release=0.2 sample=188_Synth Brass 2 001.wav
+<region> lokey=56 hikey=60 lovel=0 hivel=127 pitch_keycenter=59 loop_mode=loop_continuous loop_start=45969 loop_end=72480 ampeg_attack=0.08 ampeg_release=0.2 sample=189_Synth Brass 2 002.wav
+<region> lokey=61 hikey=65 lovel=0 hivel=127 pitch_keycenter=64 loop_mode=loop_continuous loop_start=29302 loop_end=49163 ampeg_attack=0.08 ampeg_release=0.2 sample=190_Synth Brass 2 003.wav
+<region> lokey=66 hikey=70 lovel=0 hivel=127 pitch_keycenter=69 loop_mode=loop_continuous loop_start=29629 loop_end=59334 ampeg_attack=0.08 ampeg_release=0.2 sample=191_Synth Brass 2 004.wav
+<region> lokey=71 hikey=75 lovel=0 hivel=127 pitch_keycenter=74 loop_mode=loop_continuous loop_start=27789 loop_end=38840 ampeg_attack=0.08 ampeg_release=0.2 sample=192_Synth Brass 2 005.wav
+<region> lokey=76 hikey=80 lovel=0 hivel=127 pitch_keycenter=79 loop_mode=loop_continuous loop_start=27537 loop_end=44208 ampeg_attack=0.08 ampeg_release=0.2 sample=193_Synth Brass 2 006.wav
+<region> lokey=81 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=18295 loop_end=30742 ampeg_attack=0.08 ampeg_release=0.2 sample=194_Synth Brass 2 007.wav

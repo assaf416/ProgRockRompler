@@ -1,0 +1,22 @@
+// Brightness  (bank 0, program 100)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=60 hikey=71 lovel=0 hivel=127 pitch_keycenter=60 tune=1 loop_mode=loop_continuous loop_start=47784 loop_end=93679 ampeg_release=2.699 sample=156_Fresh air n3 060.wav
+<region> lokey=72 hikey=83 lovel=0 hivel=127 pitch_keycenter=72 tune=1 loop_mode=loop_continuous loop_start=40354 loop_end=72819 ampeg_release=2.699 sample=157_Fresh air n3 072.wav
+<region> lokey=84 hikey=95 lovel=0 hivel=127 pitch_keycenter=84 tune=1 loop_mode=loop_continuous loop_start=44596 loop_end=80516 ampeg_release=2.699 sample=158_Fresh air n3 084.wav
+<region> lokey=0 hikey=47 lovel=0 hivel=127 pitch_keycenter=36 tune=1 loop_mode=loop_continuous loop_start=31512 loop_end=67910 volume=-13 ampeg_release=2.699 sample=159_X5DR Fresh Air C3.wav
+<region> lokey=48 hikey=59 lovel=0 hivel=127 pitch_keycenter=48 tune=1 loop_mode=loop_continuous loop_start=67478 loop_end=100022 ampeg_release=2.699 sample=160_X5DR Fresh Air C4.wav
+<region> lokey=96 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 tune=1 loop_mode=loop_continuous loop_start=51251 loop_end=62995 ampeg_release=2.699 sample=161_X5DR Fresh Air C8.wav
+<region> lokey=60 hikey=71 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=47784 loop_end=93679 ampeg_release=2.699 sample=156_Fresh air n3 060.wav
+<region> lokey=72 hikey=83 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=40354 loop_end=72819 ampeg_release=2.699 sample=157_Fresh air n3 072.wav
+<region> lokey=84 hikey=95 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=44596 loop_end=80516 ampeg_release=2.699 sample=158_Fresh air n3 084.wav
+<region> lokey=0 hikey=47 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=31512 loop_end=67910 volume=-13 ampeg_release=2.699 sample=159_X5DR Fresh Air C3.wav
+<region> lokey=48 hikey=59 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=67478 loop_end=100022 ampeg_release=2.699 sample=160_X5DR Fresh Air C4.wav
+<region> lokey=96 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=51251 loop_end=62995 ampeg_release=2.699 sample=161_X5DR Fresh Air C8.wav
+<region> lokey=60 hikey=71 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=47784 loop_end=93679 ampeg_release=2.699 sample=156_Fresh air n3 060.wav
+<region> lokey=72 hikey=83 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=40354 loop_end=72819 ampeg_release=2.699 sample=157_Fresh air n3 072.wav
+<region> lokey=84 hikey=95 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=44596 loop_end=80516 ampeg_release=2.699 sample=158_Fresh air n3 084.wav
+<region> lokey=0 hikey=47 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=31512 loop_end=67910 volume=-13 ampeg_release=2.699 sample=159_X5DR Fresh Air C3.wav
+<region> lokey=48 hikey=59 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=67478 loop_end=100022 ampeg_release=2.699 sample=160_X5DR Fresh Air C4.wav
+<region> lokey=96 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=51251 loop_end=62995 ampeg_release=2.699 sample=161_X5DR Fresh Air C8.wav

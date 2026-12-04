@@ -1,0 +1,9 @@
+// layer 1-13  (bank 0, program 0)
+<control>
+default_path=../../sf2_wav/NewSoundFont/
+
+<region> lokey=44 hikey=55 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=1161 loop_end=6056 volume=-10 ampeg_attack=0.005 ampeg_decay=3.21 ampeg_sustain=0.001 ampeg_release=1 sample=001_GrandPiano2.wav
+<region> lokey=56 hikey=67 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=993 loop_end=5640 volume=-10 ampeg_attack=0.005 ampeg_decay=3.21 ampeg_sustain=0.001 ampeg_release=1 sample=002_GrandPiano3.wav
+<region> lokey=68 hikey=79 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=3001 loop_end=6032 volume=-10 ampeg_attack=0.005 ampeg_decay=3.21 ampeg_sustain=0.001 ampeg_release=1 sample=003_GrandPiano4.wav
+<region> lokey=80 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=2777 loop_end=5760 volume=-10 ampeg_attack=0.005 ampeg_decay=3.21 ampeg_sustain=0.001 ampeg_release=1 sample=004_GrandPiano5.wav
+<region> lokey=0 hikey=43 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=1393 loop_end=5992 volume=-10 ampeg_attack=0.005 ampeg_decay=3.21 ampeg_sustain=0.001 ampeg_release=1 sample=000_GrandPiano.wav

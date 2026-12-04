@@ -1,0 +1,39 @@
+// M400 String Section  (bank 0, program 6)
+<control>
+default_path=../../sf2_wav/Mellotron/
+
+<region> lokey=43 hikey=43 lovel=0 hivel=127 pitch_keycenter=43 loop_mode=no_loop sample=246_stringsG2.wav
+<region> lokey=44 hikey=44 lovel=0 hivel=127 pitch_keycenter=44 loop_mode=no_loop sample=247_stringsG#2.wav
+<region> lokey=45 hikey=45 lovel=0 hivel=127 pitch_keycenter=45 loop_mode=no_loop sample=248_stringsA2.wav
+<region> lokey=46 hikey=46 lovel=0 hivel=127 pitch_keycenter=46 loop_mode=no_loop sample=249_stringsA#2.wav
+<region> lokey=47 hikey=47 lovel=0 hivel=127 pitch_keycenter=47 loop_mode=no_loop sample=250_stringsB2.wav
+<region> lokey=48 hikey=48 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=no_loop sample=251_stringsC3.wav
+<region> lokey=49 hikey=49 lovel=0 hivel=127 pitch_keycenter=49 loop_mode=no_loop sample=252_stringsC#3.wav
+<region> lokey=50 hikey=50 lovel=0 hivel=127 pitch_keycenter=50 loop_mode=no_loop sample=253_stringsD3.wav
+<region> lokey=51 hikey=51 lovel=0 hivel=127 pitch_keycenter=51 loop_mode=no_loop sample=254_stringsD#3.wav
+<region> lokey=52 hikey=52 lovel=0 hivel=127 pitch_keycenter=52 loop_mode=no_loop sample=255_stringsE3.wav
+<region> lokey=53 hikey=53 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=no_loop sample=256_stringsF3.wav
+<region> lokey=54 hikey=54 lovel=0 hivel=127 pitch_keycenter=54 loop_mode=no_loop sample=257_stringsF#3.wav
+<region> lokey=55 hikey=55 lovel=0 hivel=127 pitch_keycenter=55 loop_mode=no_loop sample=258_stringsG3.wav
+<region> lokey=56 hikey=56 lovel=0 hivel=127 pitch_keycenter=56 loop_mode=no_loop sample=259_stringsG#3.wav
+<region> lokey=57 hikey=57 lovel=0 hivel=127 pitch_keycenter=57 loop_mode=no_loop sample=260_stringsA3.wav
+<region> lokey=58 hikey=58 lovel=0 hivel=127 pitch_keycenter=58 loop_mode=no_loop sample=261_stringsA#3.wav
+<region> lokey=59 hikey=59 lovel=0 hivel=127 pitch_keycenter=59 loop_mode=no_loop sample=262_stringsB3.wav
+<region> lokey=60 hikey=60 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=no_loop sample=263_stringsC4.wav
+<region> lokey=61 hikey=61 lovel=0 hivel=127 pitch_keycenter=61 loop_mode=no_loop sample=264_stringsC#4.wav
+<region> lokey=62 hikey=62 lovel=0 hivel=127 pitch_keycenter=62 loop_mode=no_loop sample=265_stringsD4.wav
+<region> lokey=63 hikey=63 lovel=0 hivel=127 pitch_keycenter=63 loop_mode=no_loop sample=266_stringsD#4.wav
+<region> lokey=64 hikey=64 lovel=0 hivel=127 pitch_keycenter=64 loop_mode=no_loop sample=267_stringsE4.wav
+<region> lokey=65 hikey=65 lovel=0 hivel=127 pitch_keycenter=65 loop_mode=no_loop sample=268_stringsF4.wav
+<region> lokey=66 hikey=66 lovel=0 hivel=127 pitch_keycenter=66 loop_mode=no_loop sample=269_stringsF#4.wav
+<region> lokey=67 hikey=67 lovel=0 hivel=127 pitch_keycenter=67 loop_mode=no_loop sample=270_stringsG4.wav
+<region> lokey=68 hikey=68 lovel=0 hivel=127 pitch_keycenter=68 loop_mode=no_loop sample=271_stringsG#4.wav
+<region> lokey=69 hikey=69 lovel=0 hivel=127 pitch_keycenter=69 loop_mode=no_loop sample=272_stringsA4.wav
+<region> lokey=70 hikey=70 lovel=0 hivel=127 pitch_keycenter=70 loop_mode=no_loop sample=273_stringsA#4.wav
+<region> lokey=71 hikey=71 lovel=0 hivel=127 pitch_keycenter=71 loop_mode=no_loop sample=274_stringsB4.wav
+<region> lokey=72 hikey=72 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=no_loop sample=275_stringsC5.wav
+<region> lokey=73 hikey=73 lovel=0 hivel=127 pitch_keycenter=73 loop_mode=no_loop sample=276_stringsC#5.wav
+<region> lokey=74 hikey=74 lovel=0 hivel=127 pitch_keycenter=74 loop_mode=no_loop sample=277_stringsD5.wav
+<region> lokey=75 hikey=75 lovel=0 hivel=127 pitch_keycenter=75 loop_mode=no_loop sample=278_stringsD#5.wav
+<region> lokey=76 hikey=76 lovel=0 hivel=127 pitch_keycenter=76 loop_mode=no_loop sample=279_stringsE5.wav
+<region> lokey=77 hikey=77 lovel=0 hivel=127 pitch_keycenter=77 loop_mode=no_loop sample=280_stringsF5.wav

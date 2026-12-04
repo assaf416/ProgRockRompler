@@ -1,0 +1,29 @@
+// Atmosphere  (bank 0, program 99)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=30 lovel=0 hivel=127 pitch_keycenter=24 tune=-3 loop_mode=loop_continuous loop_start=47811 loop_end=53269 volume=-15 ampeg_release=2.998 sample=145_AtmosphereD50 036.wav
+<region> lokey=31 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 tune=-3 loop_mode=loop_continuous loop_start=40972 loop_end=57159 volume=-15 ampeg_release=2.998 sample=146_AtmosphereD50 048.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 tune=-3 loop_mode=loop_continuous loop_start=35173 loop_end=52546 volume=-15 ampeg_release=2.998 sample=147_AtmosphereD50 060.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 tune=-3 loop_mode=loop_continuous loop_start=36398 loop_end=44744 volume=-15 ampeg_release=2.998 sample=148_AtmosphereD50 072.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 tune=-3 loop_mode=loop_continuous loop_start=22865 loop_end=34834 volume=-15 ampeg_release=2.998 sample=149_AtmosphereD50 084.wav
+<region> lokey=79 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 tune=-3 loop_mode=loop_continuous loop_start=22468 loop_end=31384 volume=-15 ampeg_release=2.998 sample=150_AtmosphereD50 096.wav
+<region> lokey=91 hikey=115 lovel=0 hivel=127 pitch_keycenter=96 tune=-3 loop_mode=loop_continuous loop_start=25693 loop_end=31237 volume=-15 ampeg_release=2.998 sample=151_AtmosphereD50 108.wav
+<region> lokey=0 hikey=83 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=no_loop volume=-34.5 ampeg_release=4.999 sample=152_D-50 Nylon Sphere C5.wav
+<region> lokey=84 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=no_loop volume=-34.5 ampeg_release=4.999 sample=153_D-50 Nylon Sphere C7.wav
+<region> lokey=0 hikey=83 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=no_loop volume=-34.5 ampeg_release=4.999 sample=154_D-50 Pizza C5.wav
+<region> lokey=84 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=no_loop volume=-34.5 ampeg_release=4.999 sample=155_D-50 Pizza C7.wav
+<region> lokey=0 hikey=30 lovel=0 hivel=127 pitch_keycenter=24 loop_mode=loop_continuous loop_start=47811 loop_end=53269 volume=-15 ampeg_release=2.998 sample=145_AtmosphereD50 036.wav
+<region> lokey=31 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=40972 loop_end=57159 volume=-15 ampeg_release=2.998 sample=146_AtmosphereD50 048.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=35173 loop_end=52546 volume=-15 ampeg_release=2.998 sample=147_AtmosphereD50 060.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=36398 loop_end=44744 volume=-15 ampeg_release=2.998 sample=148_AtmosphereD50 072.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=22865 loop_end=34834 volume=-15 ampeg_release=2.998 sample=149_AtmosphereD50 084.wav
+<region> lokey=79 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=22468 loop_end=31384 volume=-15 ampeg_release=2.998 sample=150_AtmosphereD50 096.wav
+<region> lokey=91 hikey=115 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=25693 loop_end=31237 volume=-15 ampeg_release=2.998 sample=151_AtmosphereD50 108.wav
+<region> lokey=0 hikey=30 lovel=0 hivel=127 pitch_keycenter=24 loop_mode=loop_continuous loop_start=47811 loop_end=53269 volume=-15 ampeg_release=2.998 sample=145_AtmosphereD50 036.wav
+<region> lokey=31 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=40972 loop_end=57159 volume=-15 ampeg_release=2.998 sample=146_AtmosphereD50 048.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=35173 loop_end=52546 volume=-15 ampeg_release=2.998 sample=147_AtmosphereD50 060.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=36398 loop_end=44744 volume=-15 ampeg_release=2.998 sample=148_AtmosphereD50 072.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=22865 loop_end=34834 volume=-15 ampeg_release=2.998 sample=149_AtmosphereD50 084.wav
+<region> lokey=79 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=22468 loop_end=31384 volume=-15 ampeg_release=2.998 sample=150_AtmosphereD50 096.wav
+<region> lokey=91 hikey=115 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=25693 loop_end=31237 volume=-15 ampeg_release=2.998 sample=151_AtmosphereD50 108.wav

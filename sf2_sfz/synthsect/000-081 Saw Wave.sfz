@@ -1,0 +1,18 @@
+// Saw Wave  (bank 0, program 81)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=41 lovel=0 hivel=127 pitch_keycenter=36 tune=7 loop_mode=loop_continuous loop_start=3 loop_end=676 volume=-17.2 ampeg_decay=13.857 ampeg_sustain=67.608 ampeg_release=0.485 fil_type=lpf_2p cutoff=2776.199 sample=023_Saw Wave C11.wav
+<region> lokey=42 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 tune=7 loop_mode=loop_continuous loop_start=3 loop_end=339 volume=-17.2 ampeg_decay=13.857 ampeg_sustain=67.608 ampeg_release=0.485 fil_type=lpf_2p cutoff=2872.442 sample=024_Saw Wave C21.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 tune=4 loop_mode=loop_continuous loop_start=3 loop_end=170 volume=-17.2 ampeg_decay=13.857 ampeg_sustain=67.608 ampeg_release=0.485 fil_type=lpf_2p cutoff=2972.021 sample=025_Saw Wave C31.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 tune=4 loop_mode=loop_continuous loop_start=3 loop_end=86 volume=-17.2 ampeg_decay=13.857 ampeg_sustain=67.608 ampeg_release=0.485 fil_type=lpf_2p cutoff=3075.052 sample=026_Saw Wave C41.wav
+<region> lokey=79 hikey=89 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=3 loop_end=44 volume=-17.2 ampeg_decay=13.857 ampeg_sustain=67.608 ampeg_release=0.485 fil_type=lpf_2p cutoff=3075.052 sample=027_Saw Wave C51.wav
+<region> lokey=90 hikey=100 lovel=0 hivel=127 pitch_keycenter=96 tune=3 loop_mode=loop_continuous loop_start=3 loop_end=23 volume=-17.2 ampeg_decay=13.857 ampeg_sustain=67.608 ampeg_release=0.485 fil_type=lpf_2p cutoff=3181.655 sample=028_Saw Wave C61.wav
+<region> lokey=101 hikey=108 lovel=0 hivel=127 pitch_keycenter=109 tune=18 loop_mode=loop_continuous loop_start=297 loop_end=306 volume=-17.2 ampeg_decay=13.857 ampeg_sustain=67.608 ampeg_release=0.485 fil_type=lpf_2p cutoff=3291.954 sample=029_SawBassWave F61.wav
+<region> lokey=0 hikey=41 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=3 loop_end=676 volume=-17.2 ampeg_decay=0.322 ampeg_release=0.485 fil_type=lpf_2p cutoff=842.225 sample=023_Saw Wave C11.wav
+<region> lokey=42 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 tune=-6 loop_mode=loop_continuous loop_start=3 loop_end=339 volume=-17.2 ampeg_decay=0.322 ampeg_release=0.485 fil_type=lpf_2p cutoff=842.225 sample=024_Saw Wave C21.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 tune=-8 loop_mode=loop_continuous loop_start=3 loop_end=170 volume=-17.2 ampeg_decay=0.322 ampeg_release=0.485 fil_type=lpf_2p cutoff=842.225 sample=025_Saw Wave C31.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 tune=-7 loop_mode=loop_continuous loop_start=3 loop_end=86 volume=-17.2 ampeg_decay=0.322 ampeg_release=0.485 fil_type=lpf_2p cutoff=842.225 sample=026_Saw Wave C41.wav
+<region> lokey=79 hikey=89 lovel=0 hivel=127 pitch_keycenter=84 tune=-6 loop_mode=loop_continuous loop_start=3 loop_end=44 volume=-17.2 ampeg_decay=0.322 ampeg_release=0.485 fil_type=lpf_2p cutoff=842.225 sample=027_Saw Wave C51.wav
+<region> lokey=90 hikey=100 lovel=0 hivel=127 pitch_keycenter=96 tune=-6 loop_mode=loop_continuous loop_start=3 loop_end=23 volume=-17.2 ampeg_decay=28.246 ampeg_release=0.485 fil_type=lpf_2p cutoff=842.225 sample=028_Saw Wave C61.wav
+<region> lokey=101 hikey=108 lovel=0 hivel=127 pitch_keycenter=109 tune=11 loop_mode=loop_continuous loop_start=297 loop_end=306 volume=-17.2 ampeg_decay=0.322 ampeg_release=0.485 fil_type=lpf_2p cutoff=842.225 sample=029_SawBassWave F61.wav

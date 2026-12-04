@@ -1,0 +1,24 @@
+{
+  "mappings": [
+    { "device": 0, "cc": 1,  "target": "part1.leslie",  "curve": "stepped", "steps": 3, "hysteresis": 3 },
+
+    { "device": 0, "cc": 70, "target": "part1.drawbar0", "curve": "linear" },
+    { "device": 0, "cc": 71, "target": "part1.drawbar1", "curve": "linear" },
+    { "device": 0, "cc": 72, "target": "part1.drawbar2", "curve": "linear" },
+    { "device": 0, "cc": 73, "target": "part1.drawbar3", "curve": "linear" },
+    { "device": 0, "cc": 74, "target": "part1.drawbar4", "curve": "linear" },
+    { "device": 0, "cc": 75, "target": "part1.drawbar5", "curve": "linear" },
+    { "device": 0, "cc": 76, "target": "part1.drawbar6", "curve": "linear" },
+    { "device": 0, "cc": 77, "target": "part1.drawbar7", "curve": "linear" },
+    { "device": 0, "cc": 78, "target": "part1.drawbar8", "curve": "linear" },
+
+    { "device": 1, "cc": 21, "target": "part2.layerA",  "curve": "linear" },
+    { "device": 1, "cc": 22, "target": "part2.layerB",  "curve": "linear" },
+
+    { "device": 2, "cc": 74, "target": "part3.cutoff",    "curve": "linear" },
+    { "device": 2, "cc": 71, "target": "part3.resonance", "curve": "linear" },
+    { "device": 2, "cc": 73, "target": "part3.attack",    "curve": "linear" },
+    { "device": 2, "cc": 72, "target": "part3.release",   "curve": "linear" },
+    { "device": 2, "cc": 75, "target": "part3.detune",    "curve": "linear" }
+  ]
+}

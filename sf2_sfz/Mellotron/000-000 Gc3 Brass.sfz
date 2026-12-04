@@ -1,0 +1,39 @@
+// Gc3 Brass  (bank 0, program 0)
+<control>
+default_path=../../sf2_wav/Mellotron/
+
+<region> lokey=43 hikey=43 lovel=0 hivel=127 pitch_keycenter=43 loop_mode=no_loop sample=105_gc3brassG2.wav
+<region> lokey=44 hikey=44 lovel=0 hivel=127 pitch_keycenter=44 loop_mode=no_loop sample=106_gc3brassG#2.wav
+<region> lokey=45 hikey=45 lovel=0 hivel=127 pitch_keycenter=45 loop_mode=no_loop sample=107_gc3brassA2.wav
+<region> lokey=46 hikey=46 lovel=0 hivel=127 pitch_keycenter=46 loop_mode=no_loop sample=108_gc3brassA#2.wav
+<region> lokey=47 hikey=47 lovel=0 hivel=127 pitch_keycenter=47 loop_mode=no_loop sample=109_gc3brassB2.wav
+<region> lokey=48 hikey=48 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=no_loop sample=110_gc3brassC3.wav
+<region> lokey=49 hikey=49 lovel=0 hivel=127 pitch_keycenter=49 loop_mode=no_loop sample=111_gc3brassC#3.wav
+<region> lokey=50 hikey=50 lovel=0 hivel=127 pitch_keycenter=50 loop_mode=no_loop sample=112_gc3brassD3.wav
+<region> lokey=51 hikey=51 lovel=0 hivel=127 pitch_keycenter=51 loop_mode=no_loop sample=113_gc3brassD#3.wav
+<region> lokey=52 hikey=52 lovel=0 hivel=127 pitch_keycenter=52 loop_mode=no_loop sample=114_gc3brassE3.wav
+<region> lokey=53 hikey=53 lovel=0 hivel=127 pitch_keycenter=53 loop_mode=no_loop sample=115_gc3brassF3.wav
+<region> lokey=54 hikey=54 lovel=0 hivel=127 pitch_keycenter=54 loop_mode=no_loop sample=116_gc3brassF#3.wav
+<region> lokey=55 hikey=55 lovel=0 hivel=127 pitch_keycenter=55 loop_mode=no_loop sample=117_gc3brassG3.wav
+<region> lokey=56 hikey=56 lovel=0 hivel=127 pitch_keycenter=56 loop_mode=no_loop sample=118_gc3brassG#3.wav
+<region> lokey=57 hikey=57 lovel=0 hivel=127 pitch_keycenter=57 loop_mode=no_loop sample=119_gc3brassA3.wav
+<region> lokey=58 hikey=58 lovel=0 hivel=127 pitch_keycenter=58 loop_mode=no_loop sample=120_gc3brassA#3.wav
+<region> lokey=59 hikey=59 lovel=0 hivel=127 pitch_keycenter=59 loop_mode=no_loop sample=121_gc3brassB3.wav
+<region> lokey=60 hikey=60 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=no_loop sample=122_gc3brassC4.wav
+<region> lokey=61 hikey=61 lovel=0 hivel=127 pitch_keycenter=61 loop_mode=no_loop sample=123_gc3brassC#4.wav
+<region> lokey=62 hikey=62 lovel=0 hivel=127 pitch_keycenter=62 loop_mode=no_loop sample=124_gc3brassD4.wav
+<region> lokey=63 hikey=63 lovel=0 hivel=127 pitch_keycenter=63 loop_mode=no_loop sample=125_gc3brassD#4.wav
+<region> lokey=64 hikey=64 lovel=0 hivel=127 pitch_keycenter=64 loop_mode=no_loop sample=126_gc3brassE4.wav
+<region> lokey=65 hikey=65 lovel=0 hivel=127 pitch_keycenter=65 loop_mode=no_loop sample=127_gc3brassF4.wav
+<region> lokey=66 hikey=66 lovel=0 hivel=127 pitch_keycenter=66 loop_mode=no_loop sample=128_gc3brassF#4.wav
+<region> lokey=67 hikey=67 lovel=0 hivel=127 pitch_keycenter=67 loop_mode=no_loop sample=129_gc3brassG4.wav
+<region> lokey=68 hikey=68 lovel=0 hivel=127 pitch_keycenter=68 loop_mode=no_loop sample=130_gc3brassG#4.wav
+<region> lokey=69 hikey=69 lovel=0 hivel=127 pitch_keycenter=69 loop_mode=no_loop sample=131_gc3brassA4.wav
+<region> lokey=70 hikey=70 lovel=0 hivel=127 pitch_keycenter=70 loop_mode=no_loop sample=132_gc3brassA#4.wav
+<region> lokey=71 hikey=71 lovel=0 hivel=127 pitch_keycenter=71 loop_mode=no_loop sample=133_gc3brassB4.wav
+<region> lokey=72 hikey=72 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=no_loop sample=134_gc3brassC5.wav
+<region> lokey=73 hikey=73 lovel=0 hivel=127 pitch_keycenter=73 loop_mode=no_loop sample=135_gc3brassC#5.wav
+<region> lokey=74 hikey=74 lovel=0 hivel=127 pitch_keycenter=74 loop_mode=no_loop sample=136_gc3brassD5.wav
+<region> lokey=75 hikey=75 lovel=0 hivel=127 pitch_keycenter=75 loop_mode=no_loop sample=137_gc3brassD#5.wav
+<region> lokey=76 hikey=76 lovel=0 hivel=127 pitch_keycenter=76 loop_mode=no_loop sample=138_gc3brassE5.wav
+<region> lokey=77 hikey=77 lovel=0 hivel=127 pitch_keycenter=77 loop_mode=no_loop sample=139_gc3brassF5.wav

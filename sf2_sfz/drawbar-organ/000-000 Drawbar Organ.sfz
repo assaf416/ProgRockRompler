@@ -1,0 +1,10 @@
+// Drawbar Organ  (bank 0, program 0)
+<control>
+default_path=../../sf2_wav/drawbar-organ/
+
+<region> lokey=36 hikey=45 lovel=1 hivel=127 pitch_keycenter=41 loop_mode=no_loop ampeg_release=0.133 sample=000_n41_v127.wav
+<region> lokey=46 hikey=55 lovel=1 hivel=127 pitch_keycenter=51 loop_mode=no_loop ampeg_release=0.133 sample=001_n51_v127.wav
+<region> lokey=56 hikey=66 lovel=1 hivel=127 pitch_keycenter=61 loop_mode=no_loop ampeg_release=0.133 sample=002_n61_v127.wav
+<region> lokey=67 hikey=76 lovel=1 hivel=127 pitch_keycenter=72 loop_mode=no_loop ampeg_release=0.133 sample=003_n72_v127.wav
+<region> lokey=77 hikey=86 lovel=1 hivel=127 pitch_keycenter=82 loop_mode=no_loop ampeg_release=0.133 sample=004_n82_v127.wav
+<region> lokey=87 hikey=96 lovel=1 hivel=127 pitch_keycenter=92 loop_mode=no_loop ampeg_release=0.133 sample=005_n92_v127.wav

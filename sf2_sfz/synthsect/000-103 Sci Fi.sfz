@@ -1,0 +1,24 @@
+// Sci Fi  (bank 0, program 103)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=30 lovel=0 hivel=127 pitch_keycenter=24 tune=1 loop_mode=loop_continuous loop_start=29717 loop_end=43192 ampeg_release=2.299 sample=162_scifid50 000.wav
+<region> lokey=31 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 tune=1 loop_mode=loop_continuous loop_start=28132 loop_end=53059 ampeg_release=2.299 sample=163_scifid50 001.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 tune=1 loop_mode=loop_continuous loop_start=20775 loop_end=55357 ampeg_release=2.299 sample=164_scifid50 002.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 tune=1 loop_mode=loop_continuous loop_start=24680 loop_end=28533 ampeg_release=2.299 sample=165_scifid50 003.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 tune=1 loop_mode=loop_continuous loop_start=26460 loop_end=36177 ampeg_release=2.299 sample=166_scifid50 004.wav
+<region> lokey=79 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 tune=1 loop_mode=loop_continuous loop_start=31237 loop_end=39024 ampeg_release=2.299 sample=167_scifid50 005.wav
+<region> lokey=91 hikey=115 lovel=0 hivel=127 pitch_keycenter=96 tune=1 loop_mode=loop_continuous loop_start=15825 loop_end=38032 ampeg_release=2.299 sample=168_scifid50 006.wav
+<region> lokey=0 hikey=30 lovel=0 hivel=127 pitch_keycenter=24 loop_mode=loop_continuous loop_start=29717 loop_end=43192 ampeg_release=2.299 sample=162_scifid50 000.wav
+<region> lokey=31 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=28132 loop_end=53059 ampeg_release=2.299 sample=163_scifid50 001.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=20775 loop_end=55357 ampeg_release=2.299 sample=164_scifid50 002.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=24680 loop_end=28533 ampeg_release=2.299 sample=165_scifid50 003.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=26460 loop_end=36177 ampeg_release=2.299 sample=166_scifid50 004.wav
+<region> lokey=79 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=31237 loop_end=39024 ampeg_release=2.299 sample=167_scifid50 005.wav
+<region> lokey=91 hikey=115 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=15825 loop_end=38032 ampeg_release=2.299 sample=168_scifid50 006.wav
+<region> lokey=0 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=90250 loop_end=161963 ampeg_release=2.998 sample=172_Star Theme 002.wav
+<region> lokey=52 hikey=63 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=84595 loop_end=149541 ampeg_release=2.998 sample=173_Star Theme 003.wav
+<region> lokey=64 hikey=74 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=144034 loop_end=185517 ampeg_release=2.998 sample=174_Star Theme 004.wav
+<region> lokey=75 hikey=86 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=41405 loop_end=86267 ampeg_release=2.998 sample=175_Star Theme 005.wav
+<region> lokey=87 hikey=97 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=45724 loop_end=70303 ampeg_release=2.998 sample=176_Star Theme 006.wav
+<region> lokey=98 hikey=127 lovel=0 hivel=127 pitch_keycenter=108 loop_mode=loop_continuous loop_start=66564 loop_end=91048 ampeg_release=2.998 sample=177_Star Theme 007.wav

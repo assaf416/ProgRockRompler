@@ -1,0 +1,17 @@
+// Upright Piano  (bank 0, program 0)
+<control>
+default_path=../../sf2_wav/Bright_Upright_S/
+
+<region> lokey=0 hikey=38 lovel=0 hivel=127 pitch_keycenter=36 tune=20 loop_mode=loop_continuous loop_start=35668 loop_end=37042 volume=-14 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=000_UprightPianoS C1.wav
+<region> lokey=39 hikey=44 lovel=0 hivel=127 pitch_keycenter=42 tune=20 loop_mode=loop_continuous loop_start=62136 loop_end=63099 volume=-19 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=002_UprightPianoS F#1.wav
+<region> lokey=45 hikey=50 lovel=0 hivel=127 pitch_keycenter=48 tune=20 loop_mode=loop_continuous loop_start=64096 loop_end=64779 volume=-12 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=004_UprightPianoS C2.wav
+<region> lokey=51 hikey=56 lovel=0 hivel=127 pitch_keycenter=54 tune=20 loop_mode=loop_continuous loop_start=70030 loop_end=81885 volume=-17.5 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=006_UprightPianoS F#2.wav
+<region> lokey=57 hikey=60 lovel=0 hivel=127 pitch_keycenter=60 tune=20 loop_mode=loop_continuous loop_start=48757 loop_end=49267 volume=-15 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=008_UprightPianoS C3.wav
+<region> lokey=61 hikey=63 lovel=0 hivel=127 pitch_keycenter=63 tune=20 loop_mode=loop_continuous loop_start=53336 loop_end=53621 volume=-22 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=010_UprightPianoS D#3.wav
+<region> lokey=64 hikey=68 lovel=0 hivel=127 pitch_keycenter=66 tune=20 loop_mode=loop_continuous loop_start=59116 loop_end=59355 volume=-14 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=012_UprightPianoS F#3.wav
+<region> lokey=69 hikey=72 lovel=0 hivel=127 pitch_keycenter=72 tune=20 loop_mode=loop_continuous loop_start=76522 loop_end=76692 volume=-18 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=014_UprightPianoS C4.wav
+<region> lokey=73 hikey=75 lovel=0 hivel=127 pitch_keycenter=75 tune=20 loop_mode=loop_continuous loop_start=44588 loop_end=45162 volume=-14 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=016_UprightPianoS D#4.wav
+<region> lokey=76 hikey=80 lovel=0 hivel=127 pitch_keycenter=78 tune=20 loop_mode=loop_continuous loop_start=55264 loop_end=55444 volume=-16 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=018_UprightPianoS F#4.wav
+<region> lokey=81 hikey=86 lovel=0 hivel=127 pitch_keycenter=84 tune=20 loop_mode=loop_continuous loop_start=37120 loop_end=52159 volume=-14 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=020_UprightPianoS C5.wav
+<region> lokey=87 hikey=92 lovel=0 hivel=127 pitch_keycenter=90 tune=20 loop_mode=loop_continuous loop_start=35200 loop_end=47000 volume=-22 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=022_UprightPianoS F#5.wav
+<region> lokey=93 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 tune=20 loop_mode=loop_continuous loop_start=28008 loop_end=28349 volume=-26 ampeg_hold=0.1 ampeg_decay=28.003 ampeg_sustain=0.001 ampeg_release=2 sample=024_UprightPianoS C6.wav

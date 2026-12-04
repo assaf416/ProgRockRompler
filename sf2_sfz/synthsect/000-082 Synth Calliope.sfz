@@ -1,0 +1,23 @@
+// Synth Calliope  (bank 0, program 82)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 tune=-3 loop_mode=loop_continuous loop_start=24051 loop_end=48070 ampeg_release=1.1 sample=030_caliope D50 000.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 tune=-3 loop_mode=loop_continuous loop_start=11434 loop_end=44641 ampeg_release=1.1 sample=031_caliope D50 001.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 tune=-3 loop_mode=loop_continuous loop_start=14239 loop_end=32535 ampeg_release=1.1 sample=032_caliope D50 002.wav
+<region> lokey=67 hikey=79 lovel=0 hivel=127 pitch_keycenter=72 tune=-3 loop_mode=loop_continuous loop_start=6255 loop_end=15232 ampeg_release=1.1 sample=033_caliope D50 003.wav
+<region> lokey=80 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 tune=-3 loop_mode=loop_continuous loop_start=5082 loop_end=9612 ampeg_release=1.1 sample=034_caliope D50 004.wav
+<region> lokey=91 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 tune=-3 loop_mode=loop_continuous loop_start=4727 loop_end=6844 ampeg_release=1.1 sample=035_caliope D50 005.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=60 pitch_keytrack=25 loop_mode=loop_continuous loop_start=4602 loop_end=4692 ampeg_release=0.358 sample=036_Breath A.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=10007 loop_end=10137 ampeg_release=0.45 sample=037_Breath B.wav
+<region> lokey=0 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=75071 loop_end=112590 ampeg_release=1.3 sample=038_Calliope  D50 000.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=41950 loop_end=59702 ampeg_release=1.3 sample=039_Calliope  D50 001.wav
+<region> lokey=67 hikey=127 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=37672 loop_end=67483 ampeg_release=1.3 sample=040_Calliope  D50 002.wav
+<region> lokey=0 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=24051 loop_end=48070 ampeg_release=1.1 sample=030_caliope D50 000.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=11434 loop_end=44641 ampeg_release=1.1 sample=031_caliope D50 001.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=14239 loop_end=32535 ampeg_release=1.1 sample=032_caliope D50 002.wav
+<region> lokey=67 hikey=79 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=6255 loop_end=15232 ampeg_release=1.1 sample=033_caliope D50 003.wav
+<region> lokey=80 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=5082 loop_end=9612 ampeg_release=1.1 sample=034_caliope D50 004.wav
+<region> lokey=91 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=4727 loop_end=6844 ampeg_release=1.1 sample=035_caliope D50 005.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=60 pitch_keytrack=25 loop_mode=loop_continuous loop_start=4602 loop_end=4692 ampeg_release=0.358 sample=036_Breath A.wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=10007 loop_end=10137 ampeg_release=0.45 sample=037_Breath B.wav

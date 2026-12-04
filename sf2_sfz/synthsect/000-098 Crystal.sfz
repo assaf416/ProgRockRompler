@@ -1,0 +1,7 @@
+// Crystal  (bank 0, program 98)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=84 lovel=0 hivel=127 pitch_keycenter=91 tune=-4 loop_mode=loop_continuous loop_start=4273 loop_end=4439 pan=-12 volume=-9.7 ampeg_hold=0.012 ampeg_decay=5.969 ampeg_sustain=0.001 ampeg_release=3.06 fil_type=lpf_2p cutoff=2506.39 sample=169_Celesta C5.wav
+<region> lokey=85 hikey=108 lovel=0 hivel=127 pitch_keycenter=91 tune=-4 loop_mode=loop_continuous loop_start=4273 loop_end=4439 pan=-12 volume=-11.2 ampeg_hold=0.012 ampeg_decay=5.969 ampeg_sustain=0.001 ampeg_release=3.06 fil_type=lpf_2p cutoff=2262.803 sample=169_Celesta C5.wav
+<region> lokey=0 hikey=108 lovel=0 hivel=127 pitch_keycenter=95 tune=10 loop_mode=loop_continuous loop_start=32 loop_end=4875 pan=7 volume=-3 ampeg_hold=0.006 ampeg_decay=5.339 ampeg_sustain=0.001 ampeg_release=5.051 fil_type=lpf_2p cutoff=4178.864 sample=170_Spectrum Eb51.wav

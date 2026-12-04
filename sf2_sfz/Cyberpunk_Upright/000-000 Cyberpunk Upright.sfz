@@ -1,0 +1,11 @@
+// Cyberpunk Upright  (bank 0, program 0)
+<control>
+default_path=../../sf2_wav/Cyberpunk_Upright/
+
+<region> lokey=0 hikey=42 lovel=0 hivel=127 pitch_keycenter=39 tune=18 loop_mode=loop_continuous loop_start=63556 loop_end=64129 volume=-18 ampeg_decay=12 ampeg_sustain=0.001 ampeg_release=1 sample=010_UprightCbP D#1.wav
+<region> lokey=43 hikey=50 lovel=0 hivel=127 pitch_keycenter=48 tune=18 loop_mode=loop_continuous loop_start=57226 loop_end=58250 volume=-10 ampeg_decay=12 ampeg_sustain=0.001 ampeg_release=1 sample=008_UprightCbP C2.wav
+<region> lokey=51 hikey=57 lovel=0 hivel=127 pitch_keycenter=54 tune=18 loop_mode=loop_continuous loop_start=57416 loop_end=59580 volume=-10 ampeg_decay=12 ampeg_sustain=0.001 ampeg_release=1 sample=006_UprightCbP F#2.wav
+<region> lokey=58 hikey=65 lovel=0 hivel=127 pitch_keycenter=63 tune=18 loop_mode=loop_continuous loop_start=49708 loop_end=50135 volume=-24 ampeg_decay=12 ampeg_sustain=0.001 ampeg_release=1 sample=012_UprightCbP D#3.wav
+<region> lokey=66 hikey=71 lovel=0 hivel=127 pitch_keycenter=69 tune=18 loop_mode=loop_continuous loop_start=49465 loop_end=49767 volume=-17 ampeg_decay=12 ampeg_sustain=0.001 ampeg_release=1 sample=000_UprightCbP A3.wav
+<region> lokey=72 hikey=81 lovel=0 hivel=127 pitch_keycenter=75 tune=18 loop_mode=loop_continuous loop_start=48378 loop_end=48521 volume=-22 ampeg_decay=12 ampeg_sustain=0.001 ampeg_release=1 sample=002_UprightCbP D#4.wav
+<region> lokey=82 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 tune=18 loop_mode=loop_continuous loop_start=14414 loop_end=14498 volume=-18 ampeg_decay=12 ampeg_sustain=0.001 ampeg_release=1 sample=004_UprightCbP C5.wav

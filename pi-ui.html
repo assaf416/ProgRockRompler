@@ -1,0 +1,369 @@
+<title>ProgRompler Pi Panel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a fixed 800x480 stage (official Pi touchscreen) scaled to fit; 3 part columns above a bottom nav. Single dark look for stage use. */
+:root{
+  --bg:#0c0d10; --panel:#16181d; --panel2:#1e2128; --line:#2b2f38;
+  --fg:#e8e6df; --dim:#8b909c; --amber:#f2a33a; --amber-d:#6b4513;
+  --green:#5fcf8b; --red:#e5594f; --blue:#5aa7e0;
+  --disp:"Barlow Condensed","Arial Narrow",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--disp);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow-x:hidden}
+.note{font:12px var(--mono);color:var(--dim);text-align:center;max-width:800px}
+#wrap{width:800px;height:480px;transform-origin:top center;flex:none}
+#stage{width:800px;height:480px;background:var(--bg);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;overflow:hidden;user-select:none;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+
+/* top bar */
+.top{height:38px;flex:none;display:flex;align-items:center;gap:10px;padding:0 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.scene{display:flex;align-items:center;gap:6px}
+.scene .arrow{width:34px;height:30px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;font-size:18px}
+.scene .name{font-size:21px;font-weight:600;letter-spacing:.02em;min-width:230px;text-align:center;line-height:1}
+.scene .name small{display:block;font:10px var(--mono);color:var(--dim);letter-spacing:.08em;margin-top:2px}
+.kbs{margin-left:auto;display:flex;gap:6px}
+.kb{display:flex;align-items:center;gap:5px;font:11px var(--mono);color:var(--dim);padding:3px 7px;border:1px solid var(--line);border-radius:4px}
+.led{width:8px;height:8px;border-radius:50%;background:#2a2e36}
+.led.on{background:var(--green);box-shadow:0 0 6px var(--green)}
+.stat{font:11px var(--mono);color:var(--dim);text-align:right;line-height:1.25}
+.stat b{color:var(--fg);font-weight:500}
+
+/* screens */
+.screen{flex:1;min-height:0;display:none;padding:8px;gap:8px}
+.screen.active{display:flex}
+.part{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;padding:8px;gap:7px}
+.part.wide{flex:1.25}
+.ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:5px}
+.ph .t{font-size:22px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.ph .m{font:10px var(--mono);color:var(--dim)}
+.sub{font:10px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.row{display:flex;gap:6px}
+.btn{flex:1;height:44px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);font-size:19px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.btn.on{background:var(--amber);color:#1a1100;border-color:var(--amber)}
+.btn.sm{height:34px;font-size:15px}
+.grp{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0}
+.tag{font:9px var(--mono);color:var(--amber);border:1px solid var(--amber-d);border-radius:3px;padding:1px 4px;letter-spacing:.06em}
+
+/* faders */
+.faders{display:flex;gap:5px;flex:1;min-height:0}
+.fader{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.track{flex:1;width:100%;min-height:60px;background:#0e1013;border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden;cursor:ns-resize}
+.fill{position:absolute;left:0;right:0;bottom:0;background:var(--c,var(--amber));opacity:.9}
+.track .val{position:absolute;top:2px;left:0;right:0;text-align:center;font:10px var(--mono);color:#fff;mix-blend-mode:difference}
+.fader .lab{font:10px var(--mono);color:var(--dim)}
+.db0{--c:#d8d4c6}.db1{--c:#d8d4c6}.dbb{--c:#b24a3d}.dbw{--c:#e9e5d6}.dbk{--c:#444a56}
+
+/* mellotron layers */
+.layer{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:6px;display:flex;gap:8px;flex:1;min-height:0}
+.layer .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.layer .nm{font-size:24px;font-weight:700;line-height:1;text-transform:uppercase}
+.layer .track{width:52px;flex:none}
+.cf{height:22px;position:relative;background:#0e1013;border:1px solid var(--line);border-radius:4px}
+.cf i{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,var(--blue),var(--amber));opacity:.8;border-radius:3px}
+.cf span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:10px var(--mono)}
+
+/* nav */
+.nav{height:48px;flex:none;display:flex;gap:6px;padding:6px 8px;background:var(--panel);border-top:1px solid var(--line)}
+.nav button{flex:1;border:1px solid var(--line);border-radius:5px;background:var(--panel2);font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.nav button.on{color:#1a1100;background:var(--amber);border-color:var(--amber)}
+.nav .panic{flex:none;width:96px;color:var(--red);border-color:#5a2a26}
+
+/* lists/tables */
+.list{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;overflow:auto}
+.item{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;font-size:20px;font-weight:600;text-align:left;width:100%}
+.item small{font:11px var(--mono);color:var(--dim);margin-left:auto;font-weight:400}
+.item.on{border-color:var(--amber);box-shadow:inset 3px 0 0 var(--amber)}
+.cats{display:flex;flex-direction:column;gap:5px;width:170px;flex:none}
+.cats .item{min-height:44px}
+.map{width:100%;border-collapse:collapse;font:11px var(--mono)}
+.map th{color:var(--dim);font-weight:400;text-align:left;padding:3px 6px;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.map td{padding:6px;border-top:1px solid var(--line)}
+.map tr.learn td{background:var(--amber-d);color:#fff}
+.zones{display:flex;height:26px;border-radius:4px;overflow:hidden;border:1px solid var(--line);position:relative;margin-top:6px}
+.zones div{flex:1;display:flex;align-items:center;justify-content:center;font:11px var(--mono);color:var(--dim);border-right:1px solid var(--line)}
+.zones div.hit{background:var(--amber);color:#1a1100}
+.zones .pos{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.right{width:250px;flex:none;display:flex;flex-direction:column;gap:7px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px}
+input[type=range]{width:100%;accent-color:var(--amber)}
+@media (prefers-reduced-motion:no-preference){.led{transition:background .08s}}
+</style>
+
+<p class="note">Raspberry Pi 7" touchscreen layout, 800×480. Drag the faders and drawbars, tap the Leslie buttons, switch tabs.</p>
+<div id="wrap">
+<div id="stage">
+  <div class="top">
+    <div class="scene">
+      <button class="arrow" id="prev" aria-label="Previous scene">‹</button>
+      <div class="name" id="sceneName">Close to the Edge<small id="sceneSub">SCENE 07 / 24 · PC 06</small></div>
+      <button class="arrow" id="next" aria-label="Next scene">›</button>
+    </div>
+    <div class="kbs">
+      <div class="kb"><span class="led" id="l1"></span>KB1 Nord 88</div>
+      <div class="kb"><span class="led" id="l2"></span>KB2 Roland A-49</div>
+      <div class="kb"><span class="led" id="l3"></span>KB3 Akai MPK</div>
+    </div>
+    <div class="stat">CPU <b id="cpu">23%</b> · 5.3 ms<br>RAM <b>1.4 GB</b> · 48 kHz</div>
+  </div>
+
+  <!-- PERFORM -->
+  <section class="screen active" id="s-perform">
+    <div class="part wide">
+      <div class="ph"><span class="t">Hammond B3</span><span class="m">KB1 · CH1 · SPLIT C3↑</span></div>
+      <div class="sub">Drawbars</div>
+      <div class="faders" id="draw"></div>
+      <div class="sub" style="display:flex;justify-content:space-between">Leslie <span class="tag">MOD WHEEL</span></div>
+      <div class="row" id="leslie">
+        <button class="btn" data-v="0">Stop</button>
+        <button class="btn on" data-v="1">Slow</button>
+        <button class="btn" data-v="2">Fast</button>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="ph"><span class="t">Mellotron</span><span class="m">KB2 · CH2</span></div>
+      <div class="layer">
+        <div class="info"><div><div class="sub">Layer A</div><div class="nm" id="nmA">Flute</div></div><button class="btn sm" id="chA">Change ▸</button></div>
+        <div class="fader"><div class="track" data-key="mA" data-init="85"><div class="fill" style="--c:var(--blue)"></div><div class="val"></div></div><div class="lab">FADER 1</div></div>
+      </div>
+      <div class="layer">
+        <div class="info"><div><div class="sub">Layer B</div><div class="nm" id="nmB">Strings</div></div><button class="btn sm" id="chB">Change ▸</button></div>
+        <div class="fader"><div class="track" data-key="mB" data-init="40"><div class="fill"></div><div class="val"></div></div><div class="lab">FADER 2</div></div>
+      </div>
+      <div class="cf"><i id="cfbar"></i><span id="cftxt">BLEND A 68% / B 32%</span></div>
+    </div>
+
+    <div class="part">
+      <div class="ph"><span class="t" id="k3t">Rhodes</span><span class="m">KB3 · CH3</span></div>
+      <div class="row" id="k3mode" style="flex:none"><button class="btn sm on" data-v="0">Rhodes</button><button class="btn sm" data-v="1">Synth</button></div>
+      <div class="grp" id="k3rh">
+      <div class="sub">Model</div>
+      <div class="row" id="rhModel"><button class="btn sm on" data-v="0">Mk II</button><button class="btn sm" data-v="1">Wurli</button><button class="btn sm" data-v="2">DX7</button></div>
+      <div class="faders">
+        <div class="fader"><div class="track" data-key="rLvl" data-init="78"><div class="fill" style="--c:var(--green)"></div><div class="val"></div></div><div class="lab">LEVEL</div></div>
+        <div class="fader"><div class="track" data-key="rTrem" data-init="35"><div class="fill"></div><div class="val"></div></div><div class="lab">TREM</div></div>
+        <div class="fader"><div class="track" data-key="rDrv" data-init="18"><div class="fill" style="--c:var(--red)"></div><div class="val"></div></div><div class="lab">DRIVE</div></div>
+      </div>
+      <div class="sub">Octave</div>
+      <div class="row"><button class="btn sm" id="octD">−</button><button class="btn sm on" style="flex:2;pointer-events:none" id="octV">0</button><button class="btn sm" id="octU">+</button></div>
+      </div>
+      <div class="grp" id="k3sy" hidden>
+        <div class="sub">OB-Xd preset</div>
+        <div class="row"><button class="btn sm" id="pvP" style="flex:none;width:40px">‹</button><button class="btn sm on" style="pointer-events:none" id="pvN">Brass</button><button class="btn sm" id="pvX" style="flex:none;width:40px">›</button></div>
+        <div class="faders">
+          <div class="fader"><div class="track" data-key="pCut" data-init="62"><div class="fill" style="--c:var(--blue)"></div><div class="val"></div></div><div class="lab">CUTOFF</div></div>
+          <div class="fader"><div class="track" data-key="pRes" data-init="30"><div class="fill" style="--c:var(--blue)"></div><div class="val"></div></div><div class="lab">RESO</div></div>
+          <div class="fader"><div class="track" data-key="pDet" data-init="20"><div class="fill" style="--c:var(--green)"></div><div class="val"></div></div><div class="lab">DETUNE</div></div>
+        </div>
+        <div class="sub">CC74 cutoff · CC71 reso</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOUNDS -->
+  <section class="screen" id="s-sounds">
+    <div class="cats" id="cats"></div>
+    <div class="list" id="soundList"></div>
+    <div class="right">
+      <div class="box"><div class="sub">Assign to</div>
+        <div class="row" style="margin-top:6px"><button class="btn sm on" data-p="0">KB1</button><button class="btn sm" data-p="1">KB2</button><button class="btn sm" data-p="2">KB3</button></div></div>
+      <div class="box"><div class="sub">Selected</div><div style="font-size:26px;font-weight:700;margin-top:4px" id="selName">Hammond B3</div><div class="sub" id="selInfo" style="margin-top:4px">SFZ · streamed</div></div>
+      <button class="btn on" style="flex:none">Load to KB1</button>
+    </div>
+  </section>
+
+  <!-- SYNTH -->
+  <section class="screen" id="s-synth">
+    <div class="cats" style="width:150px" id="synPre"></div>
+    <div class="part" style="flex:1">
+      <div class="ph"><span class="t">Analog Poly</span><span class="m">OB-Xd engine · KB3 · CH3</span></div>
+      <div class="row" style="flex:none">
+        <div style="flex:1"><div class="sub">Osc 1</div><div class="row" id="o1" style="margin-top:4px"><button class="btn sm on" data-v="0">Saw</button><button class="btn sm" data-v="1">Pulse</button></div></div>
+        <div style="flex:1"><div class="sub">Osc 2</div><div class="row" id="o2" style="margin-top:4px"><button class="btn sm on" data-v="0">Saw</button><button class="btn sm" data-v="1">Pulse</button></div></div>
+        <div style="flex:1"><div class="sub">Filter</div><div class="row" id="fm" style="margin-top:4px"><button class="btn sm" data-v="0">12 dB</button><button class="btn sm on" data-v="1">24 dB</button></div></div>
+      </div>
+      <div class="faders">
+        <div class="fader"><div class="track" data-key="sCut" data-init="62"><div class="fill" style="--c:var(--blue)"></div><div class="val"></div></div><div class="lab">CUTOFF</div></div>
+        <div class="fader"><div class="track" data-key="sRes" data-init="30"><div class="fill" style="--c:var(--blue)"></div><div class="val"></div></div><div class="lab">RESO</div></div>
+        <div class="fader"><div class="track" data-key="sEnv" data-init="45"><div class="fill" style="--c:var(--blue)"></div><div class="val"></div></div><div class="lab">ENV AMT</div></div>
+        <div class="fader"><div class="track" data-key="sA" data-init="12"><div class="fill"></div><div class="val"></div></div><div class="lab">ATK</div></div>
+        <div class="fader"><div class="track" data-key="sD" data-init="40"><div class="fill"></div><div class="val"></div></div><div class="lab">DEC</div></div>
+        <div class="fader"><div class="track" data-key="sS" data-init="70"><div class="fill"></div><div class="val"></div></div><div class="lab">SUS</div></div>
+        <div class="fader"><div class="track" data-key="sR" data-init="35"><div class="fill"></div><div class="val"></div></div><div class="lab">REL</div></div>
+        <div class="fader"><div class="track" data-key="sDet" data-init="20"><div class="fill" style="--c:var(--green)"></div><div class="val"></div></div><div class="lab">DETUNE</div></div>
+      </div>
+    </div>
+    <div class="right" style="width:190px">
+      <div class="box"><div class="sub">Engine</div><div style="font-size:22px;font-weight:700;margin-top:4px">OB-Xd</div><div class="sub" style="margin-top:4px">Open source · GPL-3 · 8 voices</div></div>
+      <div class="box"><div class="sub">Live CC</div><div style="font:11px var(--mono);line-height:1.7;margin-top:4px">Cutoff ← CC74<br>Reso ← CC71<br>Detune ← CC21</div></div>
+    </div>
+  </section>
+
+  <!-- MIDI -->
+  <section class="screen" id="s-midi" style="flex-direction:column">
+    <div class="row" style="flex:1;min-height:0">
+      <div class="part" style="flex:1.6;overflow:auto">
+        <div class="ph"><span class="t">CC map</span><span class="m">SCENE 07</span></div>
+        <table class="map"><thead><tr><th>Source</th><th>Target</th><th>Curve</th></tr></thead><tbody id="mapBody"></tbody></table>
+        <button class="btn sm" id="learn" style="flex:none">+ Learn: move a control</button>
+      </div>
+      <div class="right" style="width:290px">
+        <div class="box"><div class="sub">Leslie zones · KB1 mod wheel</div>
+          <div class="zones" id="zones"><div>STOP</div><div>SLOW</div><div>FAST</div><span class="pos" id="zpos"></span></div>
+          <input type="range" id="wheel" min="0" max="127" value="60" style="margin-top:8px" aria-label="Simulated mod wheel">
+          <div class="sub" style="margin-top:4px" id="wheelTxt">CC1 = 60 → slow</div></div>
+        <div class="box"><div class="sub">Devices</div>
+          <div style="font:11px var(--mono);line-height:1.7;margin-top:4px">KB1 Nord 88 · all ch<br>KB2 Roland A-49 · ch 2<br>KB3 Akai MPK · ch 3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENES -->
+  <section class="screen" id="s-scenes">
+    <div class="list" id="sceneList"></div>
+    <div class="right">
+      <div class="box"><div class="sub">Recall</div><div style="font:11px var(--mono);margin-top:4px;line-height:1.6;color:var(--dim)">Program change on any keyboard recalls the scene. Tap a scene to load it now.</div></div>
+      <button class="btn" style="flex:none">Save current</button>
+      <button class="btn" style="flex:none">Duplicate</button>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button class="on" data-s="perform">Perform</button>
+    <button data-s="sounds">Sounds</button>
+    <button data-s="synth">Synth</button>
+    <button data-s="midi">MIDI</button>
+    <button data-s="scenes">Scenes</button>
+    <button class="panic" id="panic">Panic</button>
+  </nav>
+</div>
+</div>
+
+<script>
+(function(){
+  // scale stage to fit
+  var wrap=document.getElementById('wrap');
+  function fit(){var s=Math.min(1,(document.body.clientWidth-32)/800);wrap.style.transform='scale('+s+')';wrap.style.marginBottom=(-480*(1-s))+'px';wrap.style.width='800px';}
+  addEventListener('resize',fit);fit();
+
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  // nav
+  $$('.nav button[data-s]').forEach(function(b){b.onclick=function(){
+    $$('.nav button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    $$('.screen').forEach(function(x){x.classList.remove('active')});$('#s-'+b.dataset.s).classList.add('active');
+  }});
+
+  // faders
+  var state={};
+  function setFader(track,v){
+    v=Math.max(0,Math.min(100,v));state[track.dataset.key||track.id]=v;
+    $('.fill',track).style.height=v+'%';var t=$('.val',track);if(t)t.textContent=Math.round(v*1.27);
+    if(track.dataset.key==='mA'||track.dataset.key==='mB')blend();
+  }
+  function bindTrack(t,init){
+    setFader(t,init);
+    function mv(e){var r=t.getBoundingClientRect();var sc=r.height/t.offsetHeight;setFader(t,100-((e.clientY-r.top)/r.height)*100)}
+    t.addEventListener('pointerdown',function(e){t.setPointerCapture(e.pointerId);mv(e);t.onpointermove=mv});
+    t.addEventListener('pointerup',function(){t.onpointermove=null});
+  }
+  // drawbars
+  var drawNames=[['16','dbb'],['5⅓','dbb'],['8','dbw'],['4','dbw'],['2⅔','dbw'],['2','dbw'],['1⅗','dbk'],['1⅓','dbk'],['1','dbw']];
+  var drawInit=[88,88,88,0,0,0,0,0,0];
+  drawInit=[100,100,100,0,0,0,0,0,0];
+  var d=$('#draw');
+  drawNames.forEach(function(n,i){
+    var f=document.createElement('div');f.className='fader';
+    f.innerHTML='<div class="track '+n[1]+'" data-key="db'+i+'"><div class="fill"></div><div class="val"></div></div><div class="lab">'+n[0]+'</div>';
+    d.appendChild(f);bindTrack($('.track',f),[88,88,100,60,0,40,0,0,25][i]);
+  });
+  $$('.track[data-init]').forEach(function(t){bindTrack(t,+t.dataset.init)});
+  function blend(){
+    var a=state.mA||0,b=state.mB||0,s=a+b||1;
+    var pa=Math.round(a/s*100);
+    $('#cfbar').style.width=pa+'%';$('#cftxt').textContent='BLEND A '+pa+'% / B '+(100-pa)+'%';
+  }
+  blend();
+
+  // radio groups
+  function radio(sel,cb){$$(sel+' button').forEach(function(b){b.onclick=function(){$$(sel+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(cb)cb(+b.dataset.v)}})}
+  var names=['stop','slow','fast'];
+  radio('#leslie',function(v){setLeslieZone(v)});
+  radio('#rhModel');radio('#o1');radio('#o2');radio('#fm');
+  var pre=['Brass','Poly Pad','Strings','Mono Lead','Sync Bass','Sweep Pad'],ps=0;
+  function renderPre(){var c=$('#synPre');c.innerHTML='';pre.forEach(function(n,i){var b=document.createElement('button');b.className='item'+(i===ps?' on':'');b.textContent=n;b.onclick=function(){ps=i;renderPre()};c.appendChild(b)})}
+  renderPre();
+  radio('#k3mode',function(v){$('#k3rh').hidden=v===1;$('#k3sy').hidden=v===0;$('#k3t').textContent=v?'Analog Poly':'Rhodes'});
+  function pv(d){ps=(ps+d+pre.length)%pre.length;$('#pvN').textContent=pre[ps];renderPre()}
+  $('#pvP').onclick=function(){pv(-1)};$('#pvX').onclick=function(){pv(1)};
+  var oct=0;
+  $('#octU').onclick=function(){oct=Math.min(3,oct+1);$('#octV').textContent=(oct>0?'+':'')+oct};
+  $('#octD').onclick=function(){oct=Math.max(-3,oct-1);$('#octV').textContent=(oct>0?'+':'')+oct};
+
+  // leslie zones w/ hysteresis (mod wheel)
+  var zone=1;
+  function setLeslieZone(v){zone=v;$$('#leslie button').forEach(function(b,i){b.classList.toggle('on',i===v)});
+    $$('#zones div').forEach(function(z,i){z.classList.toggle('hit',i===v)});}
+  function wheel(cc){
+    var edges=[43,85],h=3,z=zone;
+    if(z===0&&cc>=edges[0]+h)z=1;
+    else if(z===1&&cc<edges[0]-h)z=0;
+    else if(z===1&&cc>=edges[1]+h)z=2;
+    else if(z===2&&cc<edges[1]-h)z=1;
+    if(z!==zone)setLeslieZone(z);
+    $('#zpos').style.left=(cc/127*100)+'%';
+    $('#wheelTxt').textContent='CC1 = '+cc+' → '+names[zone];
+  }
+  $('#wheel').oninput=function(e){wheel(+e.target.value)};
+  setLeslieZone(1);wheel(60);
+
+  // sounds
+  var lib={
+    'Pianos':[['Grand Piano','SFZ · 4 velocity layers'],['Upright Bright','SFZ · 3 layers'],['Upright Cyberpunk','SFZ · 2 layers'],['Old Honky-tonk','SFZ · 2 layers']],
+    'Electric Pianos':[['Rhodes Mk II','SFZ · 54 samples'],['Wurlitzer 210','SFZ · 16 samples'],['DX7 E.Piano','SFZ · 12 samples'],['mda E.Piano','SFZ · 31 samples']],
+    'Mellotron':[['Flute','tape 8 s'],['Strings','tape 8 s'],['Choir','tape 8 s'],['Brass','tape 8 s'],['Cello','tape 8 s'],['Violins','tape 8 s'],['3 Violins','tape 8 s'],['Church Organ','tape 8 s'],['Vibes','tape 8 s']],
+    'Organs':[['Hammond B3 + Leslie','setBfree'],['Farfisa Compact','synth']],
+    'Synths':[['Analog Poly (OB-Xd)','live · open source'],['Mini Lead','sampled'],['80s Moog Bass','sampled'],['Brass Pad','sampled'],['Poly Pad','sampled']]
+  };
+  var cat='Organs',sel=0;
+  function renderCats(){var c=$('#cats');c.innerHTML='';Object.keys(lib).forEach(function(k){var b=document.createElement('button');b.className='item'+(k===cat?' on':'');b.textContent=k;b.onclick=function(){cat=k;sel=0;renderCats();renderList()};c.appendChild(b)})}
+  function renderList(){var l=$('#soundList');l.innerHTML='';lib[cat].forEach(function(s,i){var b=document.createElement('button');b.className='item'+(i===sel?' on':'');b.innerHTML=s[0]+'<small>'+s[1]+'</small>';b.onclick=function(){sel=i;renderList()};l.appendChild(b)});
+    $('#selName').textContent=lib[cat][sel][0];$('#selInfo').textContent=lib[cat][sel][1]}
+  renderCats();renderList();
+  radio('.right .row:has([data-p])');
+  $$('[data-p]').forEach(function(b){b.onclick=function(){$$('[data-p]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('.right .btn.on:not(.sm)').textContent='Load to KB'+(+b.dataset.p+1)}});
+  var mel=lib['Mellotron'].map(function(x){return x[0]});var ia=0,ib=1;
+  $('#chA').onclick=function(){ia=(ia+1)%mel.length;$('#nmA').textContent=mel[ia]};
+  $('#chB').onclick=function(){ib=(ib+1)%mel.length;$('#nmB').textContent=mel[ib]};
+
+  // MIDI map
+  var rows=[['KB1 · CC1 mod wheel','Leslie speed','stepped 3 · hyst'],['KB2 · CC21 fader 1','Mellotron layer A level','linear'],['KB2 · CC22 fader 2','Mellotron layer B level','linear'],['KB1 · CC64 sustain','Hammond percussion','switch'],['KB3 · CC74 knob','Rhodes drive / synth cutoff','log'],['KB3 · CC71 knob','Synth resonance','linear'],['KB3 · PC 0–23','Recall scene','program']];
+  $('#mapBody').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+  var learning=false;
+  $('#learn').onclick=function(){
+    learning=!learning;var tb=$('#mapBody');var ex=$('.learn',tb);
+    if(learning){var tr=document.createElement('tr');tr.className='learn';tr.innerHTML='<td colspan="3">Waiting for MIDI input… move a control on any keyboard</td>';tb.appendChild(tr);this.textContent='Cancel learn'}
+    else{if(ex)ex.remove();this.textContent='+ Learn: move a control'}
+  };
+
+  // scenes
+  var scenes=['Roundabout','Fragile Intro','Heart of the Sunrise','And You and I','Awaken','Starship Trooper','Close to the Edge','Tarkus','Watcher of the Skies','Firth of Fifth'];
+  var cur=6;
+  function renderScenes(){var l=$('#sceneList');l.innerHTML='';scenes.forEach(function(n,i){var b=document.createElement('button');b.className='item'+(i===cur?' on':'');b.innerHTML=n+'<small>PC '+String(i).padStart(2,'0')+'</small>';b.onclick=function(){cur=i;renderScenes();head()};l.appendChild(b)});}
+  function head(){$('#sceneName').firstChild.nodeValue=scenes[cur];$('#sceneSub').textContent='SCENE '+String(cur+1).padStart(2,'0')+' / 24 · PC '+String(cur).padStart(2,'0')}
+  $('#prev').onclick=function(){cur=(cur+scenes.length-1)%scenes.length;renderScenes();head()};
+  $('#next').onclick=function(){cur=(cur+1)%scenes.length;renderScenes();head()};
+  renderScenes();head();
+
+  // panic + fake activity
+  $('#panic').onclick=function(){var b=this;b.textContent='All off';setTimeout(function(){b.textContent='Panic'},900)};
+  setInterval(function(){['l1','l2','l3'].forEach(function(id,i){var on=Math.random()<[.5,.3,.15][i];$('#'+id).classList.toggle('on',on)});$('#cpu').textContent=(20+Math.floor(Math.random()*9))+'%'},700);
+})();
+</script>

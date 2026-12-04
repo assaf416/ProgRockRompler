@@ -1,0 +1,31 @@
+// Warm Pad  (bank 0, program 89)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=40 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=25007 loop_end=36501 ampeg_attack=0.02 ampeg_release=4.996 sample=075_kidwarm 036.wav
+<region> lokey=41 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 tune=4 loop_mode=loop_continuous loop_start=26214 loop_end=61023 ampeg_attack=0.02 ampeg_release=4.996 sample=076_kidwarm 048.wav
+<region> lokey=52 hikey=63 lovel=0 hivel=127 pitch_keycenter=60 tune=-2 loop_mode=loop_continuous loop_start=19669 loop_end=49585 ampeg_attack=0.02 ampeg_release=4.996 sample=077_kidwarm 060.wav
+<region> lokey=64 hikey=74 lovel=0 hivel=127 pitch_keycenter=72 tune=10 loop_mode=loop_continuous loop_start=41413 loop_end=70834 ampeg_attack=0.02 ampeg_release=4.996 sample=078_kidwarm 072.wav
+<region> lokey=75 hikey=86 lovel=0 hivel=127 pitch_keycenter=84 tune=-7 loop_mode=loop_continuous loop_start=35830 loop_end=51748 ampeg_attack=0.02 ampeg_release=4.996 sample=079_kidwarm 084.wav
+<region> lokey=87 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 tune=-1 loop_mode=loop_continuous loop_start=29271 loop_end=39061 ampeg_attack=0.02 ampeg_release=4.996 sample=080_kidwarm 096.wav
+<region> lokey=0 hikey=40 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=25007 loop_end=36501 ampeg_attack=0.02 ampeg_release=4.996 sample=075_kidwarm 036.wav
+<region> lokey=41 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 tune=4 loop_mode=loop_continuous loop_start=26214 loop_end=61023 ampeg_attack=0.02 ampeg_release=4.996 sample=076_kidwarm 048.wav
+<region> lokey=0 hikey=40 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=25007 loop_end=36501 ampeg_attack=0.02 ampeg_release=4.996 sample=075_kidwarm 036.wav
+<region> lokey=41 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 tune=4 loop_mode=loop_continuous loop_start=26214 loop_end=61023 ampeg_attack=0.02 ampeg_release=4.996 sample=076_kidwarm 048.wav
+<region> lokey=52 hikey=63 lovel=0 hivel=127 pitch_keycenter=60 tune=-2 loop_mode=loop_continuous loop_start=19669 loop_end=49585 ampeg_attack=0.02 ampeg_release=4.996 sample=077_kidwarm 060.wav
+<region> lokey=64 hikey=74 lovel=0 hivel=127 pitch_keycenter=72 tune=10 loop_mode=loop_continuous loop_start=41413 loop_end=70834 ampeg_attack=0.02 ampeg_release=4.996 sample=078_kidwarm 072.wav
+<region> lokey=75 hikey=86 lovel=0 hivel=127 pitch_keycenter=84 tune=-7 loop_mode=loop_continuous loop_start=35830 loop_end=51748 ampeg_attack=0.02 ampeg_release=4.996 sample=079_kidwarm 084.wav
+<region> lokey=87 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 tune=-1 loop_mode=loop_continuous loop_start=29271 loop_end=39061 ampeg_attack=0.02 ampeg_release=4.996 sample=080_kidwarm 096.wav
+<region> lokey=0 hikey=40 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=25007 loop_end=36501 ampeg_attack=0.02 ampeg_release=4.996 sample=075_kidwarm 036.wav
+<region> lokey=41 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 tune=4 loop_mode=loop_continuous loop_start=26214 loop_end=61023 ampeg_attack=0.02 ampeg_release=4.996 sample=076_kidwarm 048.wav
+<region> lokey=0 hikey=47 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=18976 loop_end=57096 volume=-10 ampeg_attack=0.16 ampeg_hold=0.17 ampeg_release=2.749 fil_type=lpf_2p cutoff=300.016 sample=081_Matrix Strings C5.wav
+<region> lokey=48 hikey=54 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=18976 loop_end=57096 volume=-10 ampeg_attack=0.16 ampeg_hold=0.17 ampeg_release=2.749 fil_type=lpf_2p cutoff=499.923 sample=081_Matrix Strings C5.wav
+<region> lokey=55 hikey=127 lovel=0 hivel=127 pitch_keycenter=91 loop_mode=loop_continuous loop_start=3158 loop_end=9518 volume=-10 ampeg_attack=0.16 ampeg_release=2.749 fil_type=lpf_2p cutoff=999.846 sample=082_Matrix Strings G7.wav
+<region> lokey=0 hikey=40 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=25007 loop_end=36501 ampeg_attack=0.02 ampeg_release=4.996 sample=075_kidwarm 036.wav
+<region> lokey=41 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 tune=4 loop_mode=loop_continuous loop_start=26214 loop_end=61023 ampeg_attack=0.02 ampeg_release=4.996 sample=076_kidwarm 048.wav
+<region> lokey=52 hikey=63 lovel=0 hivel=127 pitch_keycenter=60 tune=-2 loop_mode=loop_continuous loop_start=19669 loop_end=49585 ampeg_attack=0.02 ampeg_release=4.996 sample=077_kidwarm 060.wav
+<region> lokey=64 hikey=74 lovel=0 hivel=127 pitch_keycenter=72 tune=10 loop_mode=loop_continuous loop_start=41413 loop_end=70834 ampeg_attack=0.02 ampeg_release=4.996 sample=078_kidwarm 072.wav
+<region> lokey=75 hikey=86 lovel=0 hivel=127 pitch_keycenter=84 tune=-7 loop_mode=loop_continuous loop_start=35830 loop_end=51748 ampeg_attack=0.02 ampeg_release=4.996 sample=079_kidwarm 084.wav
+<region> lokey=87 hikey=127 lovel=0 hivel=127 pitch_keycenter=96 tune=-1 loop_mode=loop_continuous loop_start=29271 loop_end=39061 ampeg_attack=0.02 ampeg_release=4.996 sample=080_kidwarm 096.wav
+<region> lokey=0 hikey=40 lovel=0 hivel=127 pitch_keycenter=36 tune=-6 loop_mode=loop_continuous loop_start=25007 loop_end=36501 ampeg_attack=0.02 ampeg_release=4.996 sample=075_kidwarm 036.wav
+<region> lokey=41 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 tune=4 loop_mode=loop_continuous loop_start=26214 loop_end=61023 ampeg_attack=0.02 ampeg_release=4.996 sample=076_kidwarm 048.wav

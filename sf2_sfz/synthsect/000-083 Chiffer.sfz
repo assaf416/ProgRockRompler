@@ -1,0 +1,26 @@
+// Chiffer  (bank 0, program 83)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=30 lovel=0 hivel=127 pitch_keycenter=24 tune=-1 loop_mode=loop_continuous loop_start=32840 loop_end=36899 ampeg_release=0.8 sample=041_BTCHEFD 036.wav
+<region> lokey=31 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 tune=-1 loop_mode=loop_continuous loop_start=29439 loop_end=34177 ampeg_release=0.8 sample=042_BTCHEFD 048.wav
+<region> lokey=43 hikey=54 lovel=0 hivel=127 pitch_keycenter=48 tune=-1 loop_mode=loop_continuous loop_start=27473 loop_end=28821 ampeg_release=0.8 sample=043_BTCHEFD 060.wav
+<region> lokey=55 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 tune=-1 loop_mode=loop_continuous loop_start=56242 loop_end=81962 ampeg_release=0.8 sample=044_BTCHEFD 072.wav
+<region> lokey=67 hikey=78 lovel=0 hivel=127 pitch_keycenter=72 tune=-1 loop_mode=loop_continuous loop_start=26916 loop_end=42974 ampeg_release=0.8 sample=045_BTCHEFD 084.wav
+<region> lokey=79 hikey=90 lovel=0 hivel=127 pitch_keycenter=84 tune=-1 loop_mode=loop_continuous loop_start=22638 loop_end=29446 ampeg_release=0.8 sample=046_BTCHEFD 096.wav
+<region> lokey=91 hikey=102 lovel=0 hivel=127 pitch_keycenter=96 tune=-1 loop_mode=loop_continuous loop_start=22102 loop_end=25632 ampeg_release=0.8 sample=047_BTCHEFD 108.wav
+<region> lokey=103 hikey=127 lovel=0 hivel=127 pitch_keycenter=108 tune=-1 loop_mode=loop_continuous loop_start=21351 loop_end=23126 ampeg_release=0.8 sample=048_BTCHEFD 120.wav
+<region> lokey=0 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=116925 loop_end=124364 ampeg_release=1.234 sample=049_ClasicChiff 036.wav
+<region> lokey=43 hikey=59 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=71563 loop_end=101228 ampeg_release=1.234 sample=050_ClasicChiff 048.wav
+<region> lokey=60 hikey=70 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=47520 loop_end=86220 ampeg_release=1.234 sample=051_ClasicChiff 060.wav
+<region> lokey=71 hikey=83 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=44696 loop_end=59320 ampeg_release=1.234 sample=052_ClasicChiff 072.wav
+<region> lokey=84 hikey=85 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=36323 loop_end=50404 ampeg_release=1.234 sample=053_ClasicChiff 084.wav
+<region> lokey=86 hikey=102 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=22267 loop_end=32500 ampeg_release=1.234 sample=054_ClasicChiff 096.wav
+<region> lokey=103 hikey=115 lovel=0 hivel=127 pitch_keycenter=108 loop_mode=loop_continuous loop_start=31080 loop_end=35200 ampeg_release=1.234 sample=055_ClasicChiff 108.wav
+<region> lokey=0 hikey=42 lovel=0 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=116925 loop_end=124364 ampeg_release=1.234 sample=049_ClasicChiff 036.wav
+<region> lokey=43 hikey=59 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=71563 loop_end=101228 ampeg_release=1.234 sample=050_ClasicChiff 048.wav
+<region> lokey=60 hikey=70 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=47520 loop_end=86220 ampeg_release=1.234 sample=051_ClasicChiff 060.wav
+<region> lokey=71 hikey=83 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=44696 loop_end=59320 ampeg_release=1.234 sample=052_ClasicChiff 072.wav
+<region> lokey=84 hikey=85 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=36323 loop_end=50404 ampeg_release=1.234 sample=053_ClasicChiff 084.wav
+<region> lokey=86 hikey=102 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=22267 loop_end=32500 ampeg_release=1.234 sample=054_ClasicChiff 096.wav
+<region> lokey=103 hikey=115 lovel=0 hivel=127 pitch_keycenter=108 loop_mode=loop_continuous loop_start=31080 loop_end=35200 ampeg_release=1.234 sample=055_ClasicChiff 108.wav

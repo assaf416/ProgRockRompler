@@ -1,0 +1,38 @@
+// Marck-Concert-BassBo  (bank 0, program 5)
+<control>
+default_path=../../sf2_wav/434.V5-RhodesMarkII/
+
+<region> lokey=28 hikey=31 lovel=0 hivel=127 pitch_keycenter=28 tune=-1 loop_mode=loop_continuous loop_start=442368 loop_end=470271 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=024_Marck II- 028.wav
+<region> lokey=32 hikey=35 lovel=0 hivel=127 pitch_keycenter=32 tune=-1 loop_mode=loop_continuous loop_start=437248 loop_end=464896 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=026_Marck II- 032.wav
+<region> lokey=36 hikey=39 lovel=0 hivel=127 pitch_keycenter=36 tune=-1 loop_mode=loop_continuous loop_start=399360 loop_end=427008 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=028_Marck II- 036.wav
+<region> lokey=40 hikey=43 lovel=0 hivel=127 pitch_keycenter=40 tune=-2 loop_mode=loop_continuous loop_start=398336 loop_end=425600 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=030_Marck II- 040.wav
+<region> lokey=44 hikey=47 lovel=0 hivel=127 pitch_keycenter=44 loop_mode=loop_continuous loop_start=390144 loop_end=413184 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=032_Marck II- 044.wav
+<region> lokey=48 hikey=51 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=402944 loop_end=425472 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=034_Marck II- 048.wav
+<region> lokey=52 hikey=55 lovel=0 hivel=127 pitch_keycenter=52 tune=-2 loop_mode=loop_continuous loop_start=381440 loop_end=404480 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=000_Marck II- 052.wav
+<region> lokey=56 hikey=59 lovel=0 hivel=127 pitch_keycenter=56 loop_mode=loop_continuous loop_start=336896 loop_end=357888 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=002_Marck II- 056.wav
+<region> lokey=60 hikey=63 lovel=0 hivel=127 pitch_keycenter=60 tune=-1 loop_mode=loop_continuous loop_start=324608 loop_end=343040 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=004_Marck II- 060.wav
+<region> lokey=64 hikey=67 lovel=0 hivel=127 pitch_keycenter=64 tune=-2 loop_mode=loop_continuous loop_start=308736 loop_end=325632 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=006_Marck II- 064.wav
+<region> lokey=68 hikey=71 lovel=0 hivel=127 pitch_keycenter=68 loop_mode=loop_continuous loop_start=286720 loop_end=306688 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=008_Marck II- 068.wav
+<region> lokey=72 hikey=75 lovel=0 hivel=127 pitch_keycenter=72 tune=-1 loop_mode=loop_continuous loop_start=268800 loop_end=291840 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=010_Marck II- 072.wav
+<region> lokey=76 hikey=79 lovel=0 hivel=127 pitch_keycenter=76 loop_mode=loop_continuous loop_start=253952 loop_end=273920 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=012_Marck II- 076.wav
+<region> lokey=80 hikey=83 lovel=0 hivel=127 pitch_keycenter=80 loop_mode=loop_continuous loop_start=219648 loop_end=231936 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=014_Marck II- 080.wav
+<region> lokey=84 hikey=89 lovel=0 hivel=127 pitch_keycenter=84 tune=-2 loop_mode=loop_continuous loop_start=208128 loop_end=218624 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=016_Marck II- 084.wav
+<region> lokey=90 hikey=93 lovel=0 hivel=127 pitch_keycenter=88 tune=-3 loop_mode=loop_continuous loop_start=197120 loop_end=210944 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=018_Marck II- 088.wav
+<region> lokey=94 hikey=97 lovel=0 hivel=127 pitch_keycenter=92 loop_mode=loop_continuous loop_start=177152 loop_end=195072 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=020_Marck II- 092.wav
+<region> lokey=98 hikey=100 lovel=0 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=172544 loop_end=187648 ampeg_release=7.202 fil_type=lpf_2p cutoff=16929.228 resonance=2 sample=022_Marck II- 096.wav
+<region> lokey=28 hikey=31 lovel=0 hivel=127 pitch_keycenter=32 tune=-2 loop_mode=loop_continuous loop_start=424924 loop_end=452060 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.107 sample=058_BassBoost- 032.wav
+<region> lokey=32 hikey=35 lovel=0 hivel=127 pitch_keycenter=36 tune=-1 loop_mode=loop_continuous loop_start=388061 loop_end=416221 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.107 sample=060_BassBoost- 036.wav
+<region> lokey=36 hikey=39 lovel=0 hivel=127 pitch_keycenter=40 tune=-2 loop_mode=loop_continuous loop_start=346902 loop_end=368918 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.107 sample=062_BassBoost- 040.wav
+<region> lokey=40 hikey=43 lovel=0 hivel=127 pitch_keycenter=44 loop_mode=loop_continuous loop_start=323352 loop_end=346904 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.107 sample=064_BassBoost- 044.wav
+<region> lokey=44 hikey=47 lovel=0 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=330235 loop_end=345083 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.107 sample=066_BassBoost- 048.wav
+<region> lokey=48 hikey=51 lovel=0 hivel=127 pitch_keycenter=52 tune=-2 loop_mode=loop_continuous loop_start=299005 loop_end=322045 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.001 sample=036_BassBoost- 052.wav
+<region> lokey=52 hikey=55 lovel=0 hivel=127 pitch_keycenter=56 tune=1 loop_mode=loop_continuous loop_start=273394 loop_end=300530 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.001 sample=038_BassBoost- 056.wav
+<region> lokey=56 hikey=59 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=274398 loop_end=296414 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.001 sample=040_BassBoost- 060.wav
+<region> lokey=60 hikey=63 lovel=0 hivel=127 pitch_keycenter=64 tune=-2 loop_mode=loop_continuous loop_start=266707 loop_end=289235 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=042_BassBoost- 064.wav
+<region> lokey=64 hikey=67 lovel=0 hivel=127 pitch_keycenter=68 loop_mode=loop_continuous loop_start=264857 loop_end=281753 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=044_BassBoost- 068.wav
+<region> lokey=68 hikey=71 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=226816 loop_end=250112 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=046_BassBoost- 072.wav
+<region> lokey=72 hikey=75 lovel=0 hivel=127 pitch_keycenter=76 loop_mode=loop_continuous loop_start=206592 loop_end=228352 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=048_BassBoost- 076.wav
+<region> lokey=76 hikey=79 lovel=0 hivel=127 pitch_keycenter=80 loop_mode=loop_continuous loop_start=162026 loop_end=172522 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=050_BassBoost- 080.wav
+<region> lokey=80 hikey=83 lovel=0 hivel=127 pitch_keycenter=84 tune=-1 loop_mode=loop_continuous loop_start=205024 loop_end=217568 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=052_BassBoost- 084.wav
+<region> lokey=84 hikey=89 lovel=0 hivel=127 pitch_keycenter=88 tune=-2 loop_mode=loop_continuous loop_start=202228 loop_end=216564 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=054_BassBoost- 088.wav
+<region> lokey=90 hikey=93 lovel=0 hivel=127 pitch_keycenter=92 tune=-1 loop_mode=loop_continuous loop_start=186368 loop_end=201984 ampeg_release=7.202 fil_type=lpf_2p cutoff=0.002 sample=056_BassBoost- 092.wav

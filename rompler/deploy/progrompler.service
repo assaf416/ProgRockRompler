@@ -1,0 +1,23 @@
+# Starts ProgRompler on the Pi's desktop session (touchscreen kiosk). Installed by scripts/install-pi.sh.
+# The app needs a graphical session: enable desktop auto-login (raspi-config > System > Auto Login > Desktop).
+[Unit]
+Description=ProgRompler keyboard rompler
+After=graphical.target sound.target
+Wants=graphical.target
+
+[Service]
+User=@USER@
+Environment=DISPLAY=:0
+Environment=ROMPLER_SAMPLES=/opt/progrompler/samples/sf2_sfz
+Environment=ROMPLER_KIOSK=1
+WorkingDirectory=/opt/progrompler
+ExecStart=/opt/progrompler/ProgRompler
+Restart=on-failure
+RestartSec=3
+# real-time-ish audio on a Pi
+Nice=-10
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=graphical.target

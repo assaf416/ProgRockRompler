@@ -1,0 +1,20 @@
+// Concert  (bank 0, program 3)
+<control>
+default_path=../../sf2_wav/431.V2-Wurlitzer210/
+
+<region> lokey=33 hikey=34 lovel=0 hivel=120 pitch_keycenter=33 loop_mode=no_loop ampeg_release=7.001 sample=026_Wurlitzer210- 033.wav
+<region> lokey=35 hikey=38 lovel=0 hivel=120 pitch_keycenter=37 loop_mode=no_loop ampeg_release=7.001 sample=028_Wurlitzer210- 037.wav
+<region> lokey=39 hikey=42 lovel=0 hivel=120 pitch_keycenter=41 loop_mode=no_loop ampeg_release=7.001 sample=030_Wurlitzer210- 041.wav
+<region> lokey=43 hikey=46 lovel=0 hivel=120 pitch_keycenter=45 tune=1 loop_mode=no_loop ampeg_release=7.001 sample=000_Wurlitzer210- 045.wav
+<region> lokey=47 hikey=50 lovel=0 hivel=120 pitch_keycenter=49 loop_mode=no_loop ampeg_release=7.001 sample=002_Wurlitzer210- 049.wav
+<region> lokey=51 hikey=54 lovel=0 hivel=120 pitch_keycenter=53 loop_mode=no_loop ampeg_release=7.001 sample=004_Wurlitzer210- 053.wav
+<region> lokey=55 hikey=58 lovel=0 hivel=120 pitch_keycenter=57 tune=1 loop_mode=no_loop ampeg_release=7.001 sample=006_Wurlitzer210- 057.wav
+<region> lokey=59 hikey=62 lovel=0 hivel=120 pitch_keycenter=61 tune=1 loop_mode=no_loop ampeg_release=7.001 sample=008_Wurlitzer210- 061.wav
+<region> lokey=63 hikey=66 lovel=0 hivel=120 pitch_keycenter=65 tune=1 loop_mode=no_loop ampeg_release=7.001 sample=010_Wurlitzer210- 065.wav
+<region> lokey=67 hikey=70 lovel=0 hivel=120 pitch_keycenter=69 loop_mode=no_loop ampeg_release=7.001 sample=012_Wurlitzer210- 069.wav
+<region> lokey=71 hikey=74 lovel=0 hivel=120 pitch_keycenter=73 loop_mode=no_loop ampeg_release=7.001 sample=014_Wurlitzer210- 073.wav
+<region> lokey=75 hikey=78 lovel=0 hivel=120 pitch_keycenter=77 tune=-1 loop_mode=no_loop ampeg_release=7.001 sample=016_Wurlitzer210- 077.wav
+<region> lokey=79 hikey=82 lovel=0 hivel=120 pitch_keycenter=81 loop_mode=no_loop ampeg_release=7.001 sample=018_Wurlitzer210- 081.wav
+<region> lokey=83 hikey=86 lovel=0 hivel=120 pitch_keycenter=85 tune=3 loop_mode=no_loop ampeg_release=7.001 sample=020_Wurlitzer210- 085.wav
+<region> lokey=87 hikey=90 lovel=0 hivel=120 pitch_keycenter=89 tune=-1 loop_mode=no_loop ampeg_release=7.001 sample=022_Wurlitzer210- 089.wav
+<region> lokey=91 hikey=96 lovel=0 hivel=120 pitch_keycenter=93 tune=1 loop_mode=no_loop ampeg_release=7.001 sample=024_Wurlitzer210- 093.wav

@@ -1,0 +1,28 @@
+{
+  "scenes": [
+    {
+      "name": "Hammond + Mellotron + Rhodes",
+      "program": 0,
+      "parts": [
+        { "instrument": "organ" },
+        { "instrument": "mellotron",
+          "layerA": "Mellotron/000-010 MKII Flute.sfz",
+          "layerB": "Mellotron/000-006 M400 String Section.sfz",
+          "levelA": 0.85, "levelB": 0.4 },
+        { "sfz": "Rhodes_MKII_Piano/000-004 Rhodes MKII Piano.sfz" }
+      ]
+    },
+    {
+      "name": "Rhodes + Choir/Cello + Poly Pad",
+      "program": 1,
+      "parts": [
+        { "sfz": "Rhodes_MKII_Piano/000-004 Rhodes MKII Piano.sfz" },
+        { "instrument": "mellotron",
+          "layerA": "Mellotron/000-005 M400 Cmb Choir.sfz",
+          "layerB": "Mellotron/000-004 M400 Cello.sfz",
+          "levelA": 0.7, "levelB": 0.6 },
+        { "instrument": "synth", "preset": "Poly Pad" }
+      ]
+    }
+  ]
+}

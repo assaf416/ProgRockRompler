@@ -1,0 +1,12 @@
+// Metal Pad  (bank 0, program 93)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=66 lovel=0 hivel=127 pitch_keycenter=60 tune=16 loop_mode=loop_continuous loop_start=141 loop_end=14892 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=103_PWM4.wav
+<region> lokey=67 hikey=76 lovel=0 hivel=127 pitch_keycenter=72 tune=23 loop_mode=loop_continuous loop_start=29 loop_end=8790 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=104_PWM5.wav
+<region> lokey=77 hikey=88 lovel=0 hivel=127 pitch_keycenter=84 tune=23 loop_mode=loop_continuous loop_start=65 loop_end=11023 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=105_PWM61.wav
+<region> lokey=89 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 tune=23 loop_mode=loop_continuous loop_start=80 loop_end=10855 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=106_PWM62.wav
+<region> lokey=0 hikey=74 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=49375 loop_end=49543 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=107_pslt 000.wav
+<region> lokey=75 hikey=80 lovel=0 hivel=127 pitch_keycenter=78 loop_mode=loop_continuous loop_start=44627 loop_end=44805 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=108_pslt 002.wav
+<region> lokey=81 hikey=86 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=39211 loop_end=39547 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=109_pslt 001.wav
+<region> lokey=87 hikey=127 lovel=0 hivel=127 pitch_keycenter=90 loop_mode=loop_continuous loop_start=23433 loop_end=23879 ampeg_attack=0.35 ampeg_decay=1 ampeg_release=2.5 fil_type=lpf_2p cutoff=6999.625 sample=110_pslt 003.wav

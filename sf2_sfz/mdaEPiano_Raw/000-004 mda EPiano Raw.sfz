@@ -1,0 +1,37 @@
+// mda EPiano Raw  (bank 0, program 4)
+<control>
+default_path=../../sf2_wav/mdaEPiano_Raw/
+
+<region> lokey=0 hikey=39 lovel=1 hivel=48 pitch_keycenter=36 loop_mode=loop_continuous loop_start=4076 loop_end=8475 ampeg_decay=22.719 ampeg_sustain=0.001 ampeg_release=0.243 sample=000_EPiano_036_v1.wav
+<region> lokey=0 hikey=39 lovel=49 hivel=80 pitch_keycenter=36 loop_mode=loop_continuous loop_start=2868 loop_end=7770 ampeg_decay=22.719 ampeg_sustain=0.001 ampeg_release=0.243 sample=001_EPiano_036_v2.wav
+<region> lokey=0 hikey=39 lovel=81 hivel=127 pitch_keycenter=36 loop_mode=loop_continuous loop_start=11918 loop_end=18315 ampeg_decay=22.719 ampeg_sustain=0.001 ampeg_release=0.243 sample=002_EPiano_036_v3.wav
+<region> lokey=40 hikey=45 lovel=1 hivel=48 pitch_keycenter=43 loop_mode=loop_continuous loop_start=2880 loop_end=6817 ampeg_decay=22.719 ampeg_sustain=0.001 ampeg_release=0.226 sample=003_EPiano_043_v1.wav
+<region> lokey=40 hikey=45 lovel=49 hivel=80 pitch_keycenter=43 loop_mode=loop_continuous loop_start=2742 loop_end=4374 ampeg_decay=22.719 ampeg_sustain=0.001 ampeg_release=0.226 sample=004_EPiano_043_v2.wav
+<region> lokey=40 hikey=45 lovel=81 hivel=127 pitch_keycenter=43 loop_mode=loop_continuous loop_start=14205 loop_end=19449 ampeg_decay=22.719 ampeg_sustain=0.001 ampeg_release=0.226 sample=005_EPiano_043_v3.wav
+<region> lokey=46 hikey=51 lovel=1 hivel=48 pitch_keycenter=48 loop_mode=loop_continuous loop_start=4748 loop_end=7684 ampeg_decay=20.159 ampeg_sustain=0.001 ampeg_release=0.215 sample=006_EPiano_048_v1.wav
+<region> lokey=46 hikey=51 lovel=49 hivel=80 pitch_keycenter=48 loop_mode=loop_continuous loop_start=3525 loop_end=5727 ampeg_decay=20.159 ampeg_sustain=0.001 ampeg_release=0.215 sample=007_EPiano_048_v2.wav
+<region> lokey=46 hikey=51 lovel=81 hivel=127 pitch_keycenter=48 loop_mode=loop_continuous loop_start=15392 loop_end=21759 ampeg_decay=20.159 ampeg_sustain=0.001 ampeg_release=0.215 sample=008_EPiano_048_v3.wav
+<region> lokey=52 hikey=57 lovel=1 hivel=48 pitch_keycenter=55 loop_mode=loop_continuous loop_start=5457 loop_end=15908 ampeg_decay=16.336 ampeg_sustain=0.001 ampeg_release=0.201 sample=009_EPiano_055_v1.wav
+<region> lokey=52 hikey=57 lovel=49 hivel=80 pitch_keycenter=55 loop_mode=loop_continuous loop_start=6146 loop_end=11362 ampeg_decay=16.336 ampeg_sustain=0.001 ampeg_release=0.201 sample=010_EPiano_055_v2.wav
+<region> lokey=52 hikey=57 lovel=81 hivel=127 pitch_keycenter=55 loop_mode=loop_continuous loop_start=13352 loop_end=16450 ampeg_decay=16.336 ampeg_sustain=0.001 ampeg_release=0.201 sample=011_EPiano_055_v3.wav
+<region> lokey=58 hikey=63 lovel=1 hivel=48 pitch_keycenter=60 loop_mode=loop_continuous loop_start=4465 loop_end=8748 ampeg_decay=14.058 ampeg_sustain=0.001 ampeg_release=0.191 sample=012_EPiano_060_v1.wav
+<region> lokey=58 hikey=63 lovel=49 hivel=80 pitch_keycenter=60 loop_mode=loop_continuous loop_start=16327 loop_end=20242 ampeg_decay=14.058 ampeg_sustain=0.001 ampeg_release=0.191 sample=013_EPiano_060_v2.wav
+<region> lokey=58 hikey=63 lovel=81 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=16689 loop_end=19625 ampeg_decay=14.058 ampeg_sustain=0.001 ampeg_release=0.191 sample=014_EPiano_060_v3.wav
+<region> lokey=64 hikey=69 lovel=1 hivel=48 pitch_keycenter=67 loop_mode=loop_continuous loop_start=7131 loop_end=11862 ampeg_decay=11.399 ampeg_sustain=0.001 ampeg_release=0.178 sample=015_EPiano_067_v1.wav
+<region> lokey=64 hikey=69 lovel=49 hivel=80 pitch_keycenter=67 loop_mode=loop_continuous loop_start=9663 loop_end=14395 ampeg_decay=11.399 ampeg_sustain=0.001 ampeg_release=0.178 sample=016_EPiano_067_v2.wav
+<region> lokey=64 hikey=69 lovel=81 hivel=127 pitch_keycenter=67 loop_mode=loop_continuous loop_start=12520 loop_end=14804 ampeg_decay=11.399 ampeg_sustain=0.001 ampeg_release=0.178 sample=017_EPiano_067_v3.wav
+<region> lokey=70 hikey=75 lovel=1 hivel=48 pitch_keycenter=72 loop_mode=loop_continuous loop_start=10111 loop_end=14208 ampeg_decay=9.809 ampeg_sustain=0.001 ampeg_release=0.169 sample=018_EPiano_072_v1.wav
+<region> lokey=70 hikey=75 lovel=49 hivel=80 pitch_keycenter=72 loop_mode=loop_continuous loop_start=13176 loop_end=17274 ampeg_decay=9.809 ampeg_sustain=0.001 ampeg_release=0.169 sample=019_EPiano_072_v2.wav
+<region> lokey=70 hikey=75 lovel=81 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=13358 loop_end=16966 ampeg_decay=9.809 ampeg_sustain=0.001 ampeg_release=0.169 sample=020_EPiano_072_v3.wav
+<region> lokey=76 hikey=81 lovel=1 hivel=48 pitch_keycenter=79 loop_mode=loop_continuous loop_start=9074 loop_end=11519 ampeg_decay=7.954 ampeg_sustain=0.001 ampeg_release=0.158 sample=021_EPiano_079_v1.wav
+<region> lokey=76 hikey=81 lovel=49 hivel=80 pitch_keycenter=79 loop_mode=loop_continuous loop_start=12511 loop_end=18788 ampeg_decay=7.954 ampeg_sustain=0.001 ampeg_release=0.158 sample=022_EPiano_079_v2.wav
+<region> lokey=76 hikey=81 lovel=81 hivel=127 pitch_keycenter=79 loop_mode=loop_continuous loop_start=15350 loop_end=17632 ampeg_decay=7.954 ampeg_sustain=0.001 ampeg_release=0.158 sample=023_EPiano_079_v3.wav
+<region> lokey=82 hikey=87 lovel=1 hivel=48 pitch_keycenter=84 loop_mode=loop_continuous loop_start=15999 loop_end=18687 ampeg_decay=6.845 ampeg_sustain=0.001 ampeg_release=0.15 sample=024_EPiano_084_v1.wav
+<region> lokey=82 hikey=87 lovel=49 hivel=80 pitch_keycenter=84 loop_mode=loop_continuous loop_start=12415 loop_end=16784 ampeg_decay=6.845 ampeg_sustain=0.001 ampeg_release=0.15 sample=025_EPiano_084_v2.wav
+<region> lokey=82 hikey=87 lovel=81 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=12760 loop_end=17984 ampeg_decay=6.845 ampeg_sustain=0.001 ampeg_release=0.15 sample=026_EPiano_084_v3.wav
+<region> lokey=88 hikey=93 lovel=1 hivel=48 pitch_keycenter=91 loop_mode=loop_continuous loop_start=6899 loop_end=9709 ampeg_decay=5.547 ampeg_sustain=0.001 ampeg_release=0.14 sample=027_EPiano_091_v1.wav
+<region> lokey=88 hikey=93 lovel=49 hivel=80 pitch_keycenter=91 loop_mode=loop_continuous loop_start=6899 loop_end=9709 ampeg_decay=5.547 ampeg_sustain=0.001 ampeg_release=0.14 sample=027_EPiano_091_v1.wav
+<region> lokey=88 hikey=93 lovel=81 hivel=127 pitch_keycenter=91 loop_mode=loop_continuous loop_start=8150 loop_end=12671 ampeg_decay=5.547 ampeg_sustain=0.001 ampeg_release=0.14 sample=028_EPiano_091_v3.wav
+<region> lokey=94 hikey=127 lovel=1 hivel=48 pitch_keycenter=96 loop_mode=loop_continuous loop_start=6134 loop_end=8439 ampeg_decay=4.776 ampeg_sustain=0.001 ampeg_release=0.133 sample=029_EPiano_096_v1.wav
+<region> lokey=94 hikey=127 lovel=49 hivel=80 pitch_keycenter=96 loop_mode=loop_continuous loop_start=6134 loop_end=8439 ampeg_decay=4.776 ampeg_sustain=0.001 ampeg_release=0.133 sample=029_EPiano_096_v1.wav
+<region> lokey=94 hikey=127 lovel=81 hivel=127 pitch_keycenter=96 loop_mode=loop_continuous loop_start=5752 loop_end=7920 ampeg_decay=4.776 ampeg_sustain=0.001 ampeg_release=0.133 sample=030_EPiano_096_v3.wav

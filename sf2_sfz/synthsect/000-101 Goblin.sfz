@@ -1,0 +1,18 @@
+// Goblin  (bank 0, program 101)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=84 loop_mode=loop_continuous loop_start=21530 loop_end=42810 pan=-20 volume=-6.5 ampeg_attack=0.5 ampeg_release=5.011 fil_type=lpf_2p cutoff=749.904 resonance=4 sample=094_Synth Voice C7 (L).wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=60 loop_mode=loop_continuous loop_start=21530 loop_end=42810 pan=-40 volume=-19.5 ampeg_delay=3.391 ampeg_attack=6.32 ampeg_release=4.999 fil_type=lpf_2p cutoff=200.005 resonance=3 sample=094_Synth Voice C7 (L).wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=21530 loop_end=42810 pan=20 volume=-32.5 ampeg_delay=0.445 ampeg_attack=0.75 ampeg_release=5.011 fil_type=lpf_2p cutoff=749.904 resonance=4 sample=094_Synth Voice C7 (L).wav
+<region> lokey=0 hikey=127 lovel=0 hivel=127 pitch_keycenter=72 loop_mode=loop_continuous loop_start=21530 loop_end=42810 pan=40 volume=-19.5 ampeg_delay=3.391 ampeg_attack=6.32 ampeg_release=4.999 fil_type=lpf_2p cutoff=200.005 resonance=3 sample=094_Synth Voice C7 (L).wav
+<region> lokey=0 hikey=78 lovel=0 hivel=127 pitch_keycenter=87 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-19.5 ampeg_attack=0.25 ampeg_decay=29.995 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=79 hikey=83 lovel=0 hivel=127 pitch_keycenter=87 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-20.8 ampeg_attack=0.25 ampeg_decay=25.005 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=84 hikey=91 lovel=0 hivel=127 pitch_keycenter=87 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-22.1 ampeg_attack=0.25 ampeg_decay=19.996 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=92 hikey=95 lovel=0 hivel=127 pitch_keycenter=87 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-23.4 ampeg_attack=0.25 ampeg_decay=14.998 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=96 hikey=127 lovel=0 hivel=127 pitch_keycenter=87 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-24.7 ampeg_attack=0.25 ampeg_decay=9.998 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=0 hikey=66 lovel=0 hivel=127 pitch_keycenter=75 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-45.5 ampeg_attack=0.5 ampeg_decay=9.998 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=67 hikey=71 lovel=0 hivel=127 pitch_keycenter=75 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-51.9 ampeg_attack=0.5 ampeg_decay=8 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=72 hikey=78 lovel=0 hivel=127 pitch_keycenter=75 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-58.4 ampeg_attack=0.5 ampeg_decay=6 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=79 hikey=83 lovel=0 hivel=127 pitch_keycenter=75 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-64.9 ampeg_attack=0.5 ampeg_decay=4 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav
+<region> lokey=84 hikey=127 lovel=0 hivel=127 pitch_keycenter=75 tune=-40 loop_mode=loop_continuous loop_start=27326 loop_end=32813 volume=-71.4 ampeg_attack=0.5 ampeg_decay=2 ampeg_sustain=0.001 ampeg_release=4.999 sample=171_GUS Unicorn Pad.wav

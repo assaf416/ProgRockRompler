@@ -1,0 +1,13 @@
+// Poly Synth  (bank 0, program 90)
+<control>
+default_path=../../sf2_wav/synthsect/
+
+<region> lokey=0 hikey=61 lovel=0 hivel=127 pitch_keycenter=67 tune=1 loop_mode=loop_continuous loop_start=18 loop_end=11262 pan=7 volume=-12 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.218 fil_type=lpf_2p cutoff=578.923 resonance=2.5 sample=083_Synth Strings G25.wav
+<region> lokey=62 hikey=73 lovel=0 hivel=127 pitch_keycenter=75 tune=18 loop_mode=loop_continuous loop_start=3 loop_end=11331 pan=7 volume=-12 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.218 fil_type=lpf_2p cutoff=578.923 resonance=2.5 sample=084_Synth Strings G35.wav
+<region> lokey=74 hikey=85 lovel=0 hivel=127 pitch_keycenter=87 tune=18 loop_mode=loop_continuous loop_start=3 loop_end=13148 pan=7 volume=-6.7 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.218 fil_type=lpf_2p cutoff=578.923 resonance=2.5 sample=085_Synth Strings G45.wav
+<region> lokey=93 hikey=108 lovel=0 hivel=127 pitch_keycenter=106 tune=6 loop_mode=loop_continuous loop_start=170 loop_end=7543 pan=7 volume=-7.5 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.218 fil_type=lpf_2p cutoff=619.758 resonance=2.5 sample=086_Synth Strings D66.wav
+<region> lokey=0 hikey=59 lovel=0 hivel=127 pitch_keycenter=67 tune=-3 loop_mode=loop_continuous loop_start=18 loop_end=11262 pan=-8 volume=-12 ampeg_attack=0.014 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.285 fil_type=lpf_2p cutoff=786.732 sample=083_Synth Strings G25.wav
+<region> lokey=60 hikey=73 lovel=0 hivel=127 pitch_keycenter=75 tune=14 loop_mode=loop_continuous loop_start=3 loop_end=11331 pan=-8 volume=-12 ampeg_attack=0.014 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.285 fil_type=lpf_2p cutoff=871.422 sample=084_Synth Strings G35.wav
+<region> lokey=74 hikey=92 lovel=0 hivel=127 pitch_keycenter=87 tune=14 loop_mode=loop_continuous loop_start=3 loop_end=13148 pan=-7 volume=-12 ampeg_attack=0.014 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.285 fil_type=lpf_2p cutoff=1106.199 sample=085_Synth Strings G45.wav
+<region> lokey=93 hikey=108 lovel=0 hivel=127 pitch_keycenter=106 tune=2 loop_mode=loop_continuous loop_start=170 loop_end=7543 pan=-10 volume=-11.2 ampeg_attack=0.014 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.285 fil_type=lpf_2p cutoff=1452.909 sample=086_Synth Strings D66.wav
+<region> lokey=86 hikey=92 lovel=0 hivel=127 pitch_keycenter=87 tune=18 loop_mode=loop_continuous loop_start=3 loop_end=13148 pan=7 volume=-8.2 ampeg_decay=19.79 ampeg_sustain=86.099 ampeg_release=1.218 fil_type=lpf_2p cutoff=578.923 resonance=2.5 sample=085_Synth Strings G45.wav
