@@ -17,10 +17,7 @@ VFader* PartPanel::addFader (const juce::String& label, const juce::String& para
     f->label = label;
     f->colour = c;
     faderParams.add (param);
-    f->onChange = [this, param] (float v)
-    {
-        part().setParameter (param, v);
-    };
+    f->onChange = [this, param] (float v) { part().setParameter (param, v); };
     addAndMakeVisible (f);
     return f;
 }
@@ -32,19 +29,29 @@ void PartPanel::rebuild()
     faders.clear();
     faderParams.clear();
     leslie.clear();
+    pianoLeslie.clear();
     toggles.clear();
     percBtn = harmBtn = decayBtn = volBtn = vibBtn = vibTypeBtn = odBtn = nullptr;
-    changeA = changeB = prev = next = octDown = octUp = nullptr;
+    changeA = changeB = octDown = octUp = nullptr;
+    navPrev = navNext = nullptr;
+    drawbarCount = 0;
 
     desc = part().getDescriptor();
     builtVersion = part().getVersion();
-    learnShown = false;                       // refresh() re-applies learn mode to the new controls
+    learnShown = false;
+
+    // Prev/next navigation buttons appear in every header
+    navPrev = addButton ("<");
+    navPrev->upperCase = false;
+    navNext = addButton (">");
+    navNext->upperCase = false;
 
     if      (desc.kind == "organ")     setupOrgan();
     else if (desc.kind == "farfisa")   setupFarfisa();
     else if (desc.kind == "mellotron") setupMellotron();
     else if (desc.kind == "synth")     setupSynth();
     else                               setupSampler();
+
     resized();
     repaint();
 }
@@ -53,24 +60,28 @@ void PartPanel::rebuild()
 
 void PartPanel::setupOrgan()
 {
-    titleText = "Hammond B3";
-    static const char* names[9] = { "16", "5 1/3", "8", "4", "2 2/3", "2", "1 3/5", "1 1/3", "1" };
+    navPrev->onClick = [this] { stepOrganPreset (-1); };
+    navNext->onClick = [this] { stepOrganPreset (+1); };
+
+    static const char* bars[9] = { "16", "5⅓", "8", "4", "2⅔", "2", "1⅗", "1⅓", "1" };
     drawbarCount = 9;
     for (int i = 0; i < 9; ++i)
     {
-        auto* f = addFader (names[i], "drawbar" + juce::String (i), i < 2 ? juce::Colour (0xffb24a3d) : juce::Colour (0xffe9e5d6));
-        if (i >= 6) f->colour = juce::Colour (0xff6c7380);
+        addFader (bars[i], "drawbar" + juce::String (i),
+                  i < 2 ? juce::Colour (0xffb24a3d)
+                        : (i < 6 ? juce::Colour (0xffe9e5d6)
+                                 : juce::Colour (0xff6c7380)));
     }
+
     const char* ls[3] = { "Stop", "Slow", "Fast" };
     const float lv[3] = { 0.0f, 0.5f, 1.0f };
     for (int i = 0; i < 3; ++i)
     {
         auto* b = addButton (ls[i]);
+        b->upperCase = false;
         leslie.push_back (b);
         b->onClick = [this, v = lv[i]] { part().setParameter ("leslie", v); };
     }
-    sectionAText = "Drawbars";
-    sectionBText = "Leslie   (mod wheel)";
 
     auto sw = [this] (TouchButton*& handle, const juce::String& param)
     {
@@ -79,19 +90,105 @@ void PartPanel::setupOrgan()
         handle->onClick = [this, param] { toggleParam (param); };
         toggles.push_back ({ handle, param });
     };
-    sw (percBtn, "percussion");
-    sw (harmBtn, "percHarmonic");
-    sw (decayBtn, "percDecay");
-    sw (volBtn, "percVolume");
-    sw (vibBtn, "vibrato");
+    sw (percBtn,    "percussion");
+    sw (harmBtn,    "percHarmonic");
+    sw (decayBtn,   "percDecay");
+    sw (volBtn,     "percVolume");
+    sw (vibBtn,     "vibrato");
     vibTypeBtn = addButton ("C3");
     vibTypeBtn->upperCase = false;
     vibTypeBtn->onClick = [this] { stepVibratoType(); };
     toggles.push_back ({ vibTypeBtn, "vibratoType" });
     sw (odBtn, "overdrive");
-    sectionCText = "Perc / Vibrato / Overdrive";
+
+    addFader ("VOL", "level", Theme::green);    // always added last → placed rightmost
     refreshOrganButtons();
 }
+
+void PartPanel::setupFarfisa()
+{
+    navPrev->setVisible (false);
+    navNext->setVisible (false);
+
+    struct Tab { const char* label; const char* param; };
+    static const Tab tabs[7] = {
+        { "Bass 16'", "flute16" }, { "Flute 8'", "flute8" }, { "Flute 4'", "flute4" },
+        { "Strings",  "strings"  }, { "Trumpet", "trumpet" }, { "Oboe", "oboe" },
+        { "Vibrato",  "vibrato"  }
+    };
+    for (auto& t : tabs)
+    {
+        auto* b = addButton (t.label);
+        b->upperCase = false;
+        const juce::String param (t.param);
+        b->onClick = [this, param] { part().setParameter (param, part().getParameter (param, 0.0f) < 0.5f ? 1.0f : 0.0f); refresh(); };
+        toggles.push_back ({ b, param });
+    }
+    addFader ("BRILL", "brilliance", Theme::blue);
+    addFader ("VOL", "level", Theme::green);
+}
+
+void PartPanel::setupMellotron()
+{
+    navPrev->onClick = [this] { changeMellotronLayer (true, -1); };
+    navNext->onClick = [this] { changeMellotronLayer (true, +1); };
+
+    addFader ("A", "layerA", Theme::blue);
+    changeA = addButton ("Change A");
+    changeA->upperCase = false;
+    changeA->onClick = [this] { changeMellotronLayer (true, +1); };
+    changeB = addButton ("Change B");
+    changeB->upperCase = false;
+    changeB->onClick = [this] { changeMellotronLayer (false, +1); };
+    addFader ("B", "layerB", Theme::amber);
+    addFader ("VOL", "level", Theme::green);
+}
+
+void PartPanel::setupSampler()
+{
+    navPrev->onClick = [this] { stepSampler (-1); };
+    navNext->onClick = [this] { stepSampler (+1); };
+
+    // Leslie rotary buttons
+    const char* ls[3] = { "Stop", "Slow", "Fast" };
+    const float lv[3] = { 0.0f, 0.5f, 1.0f };
+    for (int i = 0; i < 3; ++i)
+    {
+        auto* b = addButton (ls[i]);
+        b->upperCase = false;
+        pianoLeslie.push_back (b);
+        b->onClick = [this, v = lv[i]] { part().setParameter ("leslie", v); };
+    }
+
+    addFader ("DRIVE", "drive", Theme::red);
+    addFader ("TREM",  "tremDepth", Theme::amber);
+    addFader ("T.RT",  "tremRate",  Theme::amber);
+    addFader ("PHAS",  "phaserDepth", Theme::blue);
+    addFader ("P.RT",  "phaserRate",  Theme::blue);
+    addFader ("VOL",   "level", Theme::green);
+
+    octDown = addButton ("-");
+    octUp   = addButton ("+");
+    octDown->upperCase = false;
+    octUp->upperCase   = false;
+    octDown->onClick = [this] { stepOctave (-1); };
+    octUp->onClick   = [this] { stepOctave (+1); };
+}
+
+void PartPanel::setupSynth()
+{
+    navPrev->onClick = [this] { stepSynthPreset (-1); };
+    navNext->onClick = [this] { stepSynthPreset (+1); };
+
+    addFader ("CUTOFF",  "cutoff",    Theme::blue);
+    addFader ("RESO",    "resonance", Theme::blue);
+    addFader ("ATTACK",  "attack");
+    addFader ("RELEASE", "release");
+    addFader ("DETUNE",  "detune",    Theme::green);
+    addFader ("VOL",     "level",     Theme::green);
+}
+
+// ---- actions ---------------------------------------------------------------------------------
 
 void PartPanel::toggleParam (const juce::String& id)
 {
@@ -109,70 +206,62 @@ void PartPanel::stepVibratoType()
 void PartPanel::refreshOrganButtons()
 {
     if (percBtn == nullptr) return;
-    auto on = [this] (const char* id, float def) { return part().getParameter (id, def) >= 0.5f; };
+    auto on  = [this] (const char* id, float def) { return part().getParameter (id, def) >= 0.5f; };
     auto set = [] (TouchButton* b, const juce::String& text, bool lit)
     {
         b->setButtonText (text);
         b->setToggleState (lit, juce::dontSendNotification);
     };
-    set (percBtn,  "Perc",                         on ("percussion", 0.0f));
-    set (harmBtn,  on ("percHarmonic", 0.0f) ? "2nd" : "3rd",   on ("percHarmonic", 0.0f));
-    set (decayBtn, on ("percDecay", 1.0f) ? "Fast" : "Slow",    ! on ("percDecay", 1.0f));
-    set (volBtn,   on ("percVolume", 0.0f) ? "Soft" : "Norm",   on ("percVolume", 0.0f));
-    set (vibBtn,   "Vibrato",                      on ("vibrato", 0.0f));
-    set (odBtn,    "Drive",                        on ("overdrive", 0.0f));
+    set (percBtn,  "Perc",     on ("percussion",   0.0f));
+    set (harmBtn,  on ("percHarmonic", 0.0f) ? "2nd" : "3rd", on ("percHarmonic", 0.0f));
+    set (decayBtn, on ("percDecay",    1.0f) ? "Fast" : "Slow", ! on ("percDecay", 1.0f));
+    set (volBtn,   on ("percVolume",   0.0f) ? "Soft" : "Norm",  on ("percVolume", 0.0f));
+    set (vibBtn,   "Vibrato",  on ("vibrato",      0.0f));
+    set (odBtn,    "Drive",    on ("overdrive",    0.0f));
     static const char* types[6] = { "V1", "C1", "V2", "C2", "V3", "C3" };
     const int idx = juce::jlimit (0, 5, juce::roundToInt (part().getParameter ("vibratoType", 1.0f) * 5.0f));
     set (vibTypeBtn, types[idx], false);
 }
 
-void PartPanel::setupFarfisa()
+void PartPanel::stepOrganPreset (int delta)
 {
-    titleText = "Farfisa Compact";
-    struct Tab { const char* label; const char* param; };
-    static const Tab tabsDef[7] = { { "Bass 16'", "flute16" }, { "Flute 8'", "flute8" }, { "Flute 4'", "flute4" },
-                                    { "Strings", "strings" }, { "Trumpet", "trumpet" }, { "Oboe", "oboe" },
-                                    { "Vibrato", "vibrato" } };
-    for (auto& t : tabsDef)
-    {
-        auto* b = addButton (t.label);
-        b->upperCase = false;
-        const juce::String param (t.param);
-        b->onClick = [this, param] { part().setParameter (param, part().getParameter (param, 0.0f) < 0.5f ? 1.0f : 0.0f); refresh(); };
-        toggles.push_back ({ b, param });
-    }
-    addFader ("BRILL", "brilliance", Theme::blue);
-    addFader ("LEVEL", "level", Theme::green);
-    sectionAText = "Voices";
+    const int n   = InstrumentFactory::organPresetCount();
+    const int cur = InstrumentFactory::organPresetIndex (part());
+    InstrumentFactory::applyOrganPreset (part(), (cur + delta + n) % n);
+    refreshOrganButtons();
 }
 
-void PartPanel::setupMellotron()
+void PartPanel::changeMellotronLayer (bool layerA, int delta)
 {
-    titleText = "Mellotron";
-    addFader ("FADER 1", "layerA", Theme::blue);
-    addFader ("FADER 2", "layerB", Theme::amber);
-    changeA = addButton ("Change >");
-    changeB = addButton ("Change >");
-    changeA->onClick = [this] { changeMellotronLayer (true); };
-    changeB->onClick = [this] { changeMellotronLayer (false); };
+    auto d = part().getDescriptor();
+    auto& file = layerA ? d.layerA : d.layerB;
+    auto all = services.library.siblingsOf (file);
+    if (all.isEmpty()) return;
+    const int i = all.indexOf (file);
+    file = all[(i + delta + (int) all.size()) % (int) all.size()];
+    InstrumentFactory::configure (part(), d,
+                                  part().getParameter ("layerA", 0.85f),
+                                  part().getParameter ("layerB", 0.4f));
 }
 
-void PartPanel::setupSampler()
+void PartPanel::stepSampler (int delta)
 {
-    titleText = desc.sfz.getParentDirectory().getFileName().replace ("_", " ");
-    prev = addButton ("<");
-    next = addButton (">");
-    prev->onClick = [this] { stepSampler (-1); };
-    next->onClick = [this] { stepSampler (+1); };
-    addFader ("LEVEL", "level", Theme::green);
-    addFader ("TREM", "tremDepth", Theme::amber);
-    addFader ("RATE", "tremRate", Theme::amber);
-    addFader ("DRIVE", "drive", Theme::red);
-    octDown = addButton ("-");
-    octUp   = addButton ("+");
-    octDown->onClick = [this] { stepOctave (-1); };
-    octUp->onClick   = [this] { stepOctave (+1); };
-    sectionAText = "Sound";
+    auto d = part().getDescriptor();
+    auto all = services.library.siblingsOf (d.sfz);
+    if (all.isEmpty()) return;
+    const int i = all.indexOf (d.sfz);
+    d.sfz = all[(i + delta + (int) all.size()) % (int) all.size()];
+    InstrumentFactory::configure (part(), d);
+}
+
+void PartPanel::stepSynthPreset (int delta)
+{
+    const int n   = InstrumentFactory::synthPresetCount();
+    const int cur = juce::jlimit (0, n - 1, (int) (part().getParameter ("preset", 0.0f) * (float) n));
+    const int nxt = (cur + delta + n) % n;
+    part().setParameter ("preset", InstrumentFactory::synthPresetValue (nxt));
+    for (auto* id : { "cutoff", "resonance", "attack", "release", "detune" })
+        part().forgetParameter (id);
 }
 
 int PartPanel::octaveShown()
@@ -187,62 +276,12 @@ void PartPanel::stepOctave (int delta)
     repaint (octaveLabel);
 }
 
-void PartPanel::setupSynth()
-{
-    titleText = "Analog Poly";
-    prev = addButton ("<");
-    next = addButton (">");
-    prev->onClick = [this] { stepSynthPreset (-1); };
-    next->onClick = [this] { stepSynthPreset (+1); };
-    addFader ("CUTOFF", "cutoff", Theme::blue);
-    addFader ("RESO", "resonance", Theme::blue);
-    addFader ("ATTACK", "attack");
-    addFader ("RELEASE", "release");
-    addFader ("DETUNE", "detune", Theme::green);
-    sectionAText = "Obxd preset";
-}
-
-// ---- actions ---------------------------------------------------------------------------------
-
-void PartPanel::changeMellotronLayer (bool layerA)
-{
-    auto d = part().getDescriptor();
-    auto& file = layerA ? d.layerA : d.layerB;
-    auto all = services.library.siblingsOf (file);
-    if (all.isEmpty()) return;
-    int i = all.indexOf (file);
-    file = all[(i + 1) % all.size()];
-    InstrumentFactory::configure (part(), d, part().getParameter ("layerA", 0.85f), part().getParameter ("layerB", 0.4f));
-}
-
-void PartPanel::stepSampler (int delta)
-{
-    auto d = part().getDescriptor();
-    auto all = services.library.siblingsOf (d.sfz);
-    if (all.isEmpty()) return;
-    int i = all.indexOf (d.sfz);
-    d.sfz = all[(i + delta + all.size()) % all.size()];
-    InstrumentFactory::configure (part(), d);
-}
-
-void PartPanel::stepSynthPreset (int delta)
-{
-    const int n = InstrumentFactory::synthPresetCount();
-    const int cur = juce::jlimit (0, n - 1, (int) (part().getParameter ("preset", 0.0f) * (float) n));
-    const int nxt = (cur + delta + n) % n;
-    part().setParameter ("preset", InstrumentFactory::synthPresetValue (nxt));
-    // the preset replaces every sound parameter, so the faders go back to its values
-    for (auto* id : { "cutoff", "resonance", "attack", "release", "detune" })
-        part().forgetParameter (id);
-}
-
-// ---- state -> controls -----------------------------------------------------------------------
+// ---- state → controls ------------------------------------------------------------------------
 
 void PartPanel::refresh()
 {
     if (builtVersion != part().getVersion()) rebuild();
 
-    // MIDI learn: while armed, taps select a control instead of operating it.
     const bool learning = services.router.isLearning();
     if (learning != learnShown)
     {
@@ -250,7 +289,7 @@ void PartPanel::refresh()
         for (auto* c : getChildren()) c->setInterceptsMouseClicks (! learning, ! learning);
         repaint();
     }
-    if (learning) repaint();                  // the selected control / status can change from MIDI
+    if (learning) repaint();
 
     if (desc.kind == "farfisa")
         for (auto& t : toggles)
@@ -260,10 +299,37 @@ void PartPanel::refresh()
     {
         const float v = part().getParameter ("leslie", 0.5f);
         const int sel = v < 0.25f ? 0 : (v < 0.75f ? 1 : 2);
-        for (int i = 0; i < 3; ++i) leslie[(size_t) i]->setToggleState (i == sel, juce::dontSendNotification);
-        refreshOrganButtons();                // follows MIDI-driven changes too
+        for (int i = 0; i < 3; ++i)
+            leslie[(size_t) i]->setToggleState (i == sel, juce::dontSendNotification);
+        refreshOrganButtons();
     }
 
+    if (! pianoLeslie.empty())
+    {
+        const float v = part().getParameter ("leslie", 0.0f);
+        const int sel = v < 0.25f ? 0 : (v < 0.75f ? 1 : 2);
+        for (int i = 0; i < 3; ++i)
+            pianoLeslie[(size_t) i]->setToggleState (i == sel, juce::dontSendNotification);
+    }
+
+    // Update nav text (preset or sound name shown in the header)
+    juce::String newNav;
+    if (desc.kind == "organ")
+        newNav = InstrumentFactory::organPresetName (InstrumentFactory::organPresetIndex (part()));
+    else if (desc.kind == "mellotron")
+        newNav = SoundLibrary::cleanName (desc.layerA);
+    else if (desc.kind == "synth")
+    {
+        const int n = InstrumentFactory::synthPresetCount();
+        newNav = InstrumentFactory::synthPresetName (juce::jlimit (0, n - 1, (int) (part().getParameter ("preset", 0.0f) * (float) n)));
+    }
+    else if (desc.kind == "farfisa")
+        newNav = "Farfisa Compact";
+    else
+        newNav = SoundLibrary::cleanName (desc.sfz);
+    if (newNav != navText) { navText = newNav; repaint (navTextArea); }
+
+    // Sync fader positions from part parameters
     const int preset = juce::jlimit (0, InstrumentFactory::synthPresetCount() - 1,
                                      (int) (part().getParameter ("preset", 0.0f) * (float) InstrumentFactory::synthPresetCount()));
     for (int i = 0; i < faders.size(); ++i)
@@ -273,132 +339,170 @@ void PartPanel::refresh()
         const auto& id = faderParams[i];
         float fallback = 0.0f;
         if (desc.kind == "synth") fallback = ObxdInstrument::presetParameter (preset, id, 0.0f);
-        else if (id == "level") fallback = 0.8f;
+        else if (id == "level")    fallback = 0.8f;
         else if (id == "tremRate") fallback = 0.4f;
         f->setValue (part().getParameter (id, fallback));
     }
 
-    if (desc.kind == "mellotron")
-        repaint (blendBar);
-    if (desc.kind == "synth")
-        repaint (nameArea);
-    if (octDown)
-        repaint (octaveLabel);
+    if (desc.kind == "mellotron") repaint (blendBar);
+    if (octDown) repaint (octaveLabel);
+
+    // Keep activity dot current
+    repaint (kbArea);
 }
 
-// ---- layout and painting ---------------------------------------------------------------------
+// ---- layout ----------------------------------------------------------------------------------
 
 void PartPanel::resized()
 {
-    auto r = getLocalBounds().reduced (8);
-    headerArea = r.removeFromTop (30);
-    r.removeFromTop (4);
+    auto full = getLocalBounds().reduced (4, 2);
+
+    // ---- Header strip -------------------------------------------------------
+    auto hdr = full.removeFromTop (34);
+    full.removeFromTop (3);
+    controlsArea = full;
+
+    kbArea = hdr.removeFromLeft (108);
+    if (navPrev) navPrev->setBounds (hdr.removeFromLeft (28).withSizeKeepingCentre (28, 28));
+    chArea   = hdr.removeFromRight (62);
+    typeArea = hdr.removeFromRight (84);
+    hdr.removeFromRight (4);
+    if (navNext) navNext->setBounds (hdr.removeFromRight (28).withSizeKeepingCentre (28, 28));
+    navTextArea = hdr;
+
+    // ---- Controls per kind --------------------------------------------------
+    auto ctrl = controlsArea;
 
     if (desc.kind == "organ")
     {
-        sectionA = r.removeFromTop (16);
-        auto bottom = r.removeFromBottom (44);
-        sectionB = r.removeFromBottom (16);
-        r.removeFromBottom (3);
-        // percussion row (4 switches) and vibrato row (on/off + type)
-        auto vibRow = r.removeFromBottom (30);
-        r.removeFromBottom (4);
-        auto percRow = r.removeFromBottom (30);
-        sectionC = r.removeFromBottom (16);
-        r.removeFromBottom (3);
-        if (percBtn)
+        // Far right: VOL fader (always last in faders array)
+        if (! faders.isEmpty()) faders.getLast()->setBounds (ctrl.removeFromRight (54));
+        ctrl.removeFromRight (5);
+
+        // Right side: 7 organ switches in a 2-row grid
+        auto toggleArea = ctrl.removeFromRight (232);
+        ctrl.removeFromRight (5);
         {
+            const int bh = (toggleArea.getHeight() - 4) / 2;
+            auto row1 = toggleArea.removeFromTop (bh);
+            toggleArea.removeFromTop (4);
+            auto row2 = toggleArea;
             TouchButton* pb[4] = { percBtn, harmBtn, decayBtn, volBtn };
-            const int pw = (percRow.getWidth() - 3 * 4) / 4;
-            for (int i = 0; i < 4; ++i) pb[i]->setBounds (percRow.getX() + i * (pw + 4), percRow.getY(), pw, percRow.getHeight());
-            const int vw = (vibRow.getWidth() - 8) / 3;
+            const int pw = (row1.getWidth() - 3 * 4) / 4;
+            for (int i = 0; i < 4; ++i)
+                if (pb[i]) pb[i]->setBounds (row1.getX() + i * (pw + 4), row1.getY(), pw, row1.getHeight());
             TouchButton* vb[3] = { vibBtn, vibTypeBtn, odBtn };
-            for (int i = 0; i < 3; ++i) vb[i]->setBounds (vibRow.getX() + i * (vw + 4), vibRow.getY(), vw, vibRow.getHeight());
+            const int vw = (row2.getWidth() - 2 * 4) / 3;
+            for (int i = 0; i < 3; ++i)
+                if (vb[i]) vb[i]->setBounds (row2.getX() + i * (vw + 4), row2.getY(), vw, row2.getHeight());
         }
-        // drawbars
-        const int n = juce::jmax (1, drawbarCount);
-        const int gap = 5;
-        const int w = (r.getWidth() - gap * (n - 1)) / n;
-        for (int i = 0; i < faders.size() && i < n; ++i)
-            faders[i]->setBounds (r.getX() + i * (w + gap), r.getY(), w, r.getHeight());
-        const int bw = (bottom.getWidth() - 12) / 3;
-        for (int i = 0; i < (int) leslie.size(); ++i)
-            leslie[(size_t) i]->setBounds (bottom.getX() + i * (bw + 6), bottom.getY() + 4, bw, bottom.getHeight() - 4);
+
+        // Centre-right: 3 Leslie buttons (leave 14px at bottom for "mod wheel" label)
+        auto leslieArea = ctrl.removeFromRight (162);
+        ctrl.removeFromRight (5);
+        organLeslieLabel = leslieArea.removeFromBottom (14);
+        {
+            const int bw = (leslieArea.getWidth() - 2 * 5) / 3;
+            for (int i = 0; i < (int) leslie.size(); ++i)
+                leslie[(size_t) i]->setBounds (leslieArea.getX() + i * (bw + 5), leslieArea.getY(), bw, leslieArea.getHeight());
+        }
+
+        // Remaining: 9 drawbars
+        {
+            const int n   = juce::jmax (1, drawbarCount);
+            const int gap = 4;
+            const int w   = (ctrl.getWidth() - gap * (n - 1)) / n;
+            for (int i = 0; i < drawbarCount && i < faders.size() - 1; ++i)
+                faders[i]->setBounds (ctrl.getX() + i * (w + gap), ctrl.getY(), w, ctrl.getHeight());
+        }
     }
     else if (desc.kind == "farfisa")
     {
-        sectionA = r.removeFromTop (16);
-        auto fad = r.removeFromRight (116);                         // two faders on the right
-        r.removeFromRight (8);
-        for (int i = 0; i < faders.size(); ++i)
-            faders[i]->setBounds (fad.getX() + i * 62, fad.getY(), 54, fad.getHeight());
-        // six voicing tabs in two columns, vibrato across the bottom
-        const int rows = 4, gap = 6;
-        const int bh = (r.getHeight() - gap * (rows - 1)) / rows;
-        const int bw = (r.getWidth() - gap) / 2;
-        for (size_t i = 0; i < toggles.size(); ++i)
+        // Right: VOL + BRILL faders
+        if (faders.size() >= 2)
         {
-            const int row = (int) i / 2, col = (int) i % 2;
-            if (i == 6) toggles[i].first->setBounds (r.getX(), r.getY() + 3 * (bh + gap), r.getWidth(), bh);
-            else        toggles[i].first->setBounds (r.getX() + col * (bw + gap), r.getY() + row * (bh + gap), bw, bh);
+            faders.getLast()->setBounds (ctrl.removeFromRight (54));
+            ctrl.removeFromRight (4);
+            faders[faders.size() - 2]->setBounds (ctrl.removeFromRight (54));
+            ctrl.removeFromRight (8);
+        }
+        // 7 toggle buttons in 2 rows
+        const int n = (int) toggles.size();
+        if (n > 0)
+        {
+            const int rows = 2, cols = (n + 1) / 2;
+            const int bw = (ctrl.getWidth() - (cols - 1) * 4) / cols;
+            const int bh = (ctrl.getHeight() - 4) / rows;
+            for (int i = 0; i < n; ++i)
+            {
+                const int row = i / cols, col = i % cols;
+                toggles[(size_t) i].first->setBounds (ctrl.getX() + col * (bw + 4),
+                                                      ctrl.getY() + row * (bh + 4), bw, bh);
+            }
         }
     }
     else if (desc.kind == "mellotron")
     {
-        blendBar = r.removeFromBottom (24);
-        r.removeFromBottom (6);
-        const int h = (r.getHeight() - 8) / 2;
-        auto a = r.removeFromTop (h);
-        r.removeFromTop (8);
-        auto b = r;
-        sectionA = a; sectionB = b;
-        auto layout = [] (juce::Rectangle<int> area, VFader* f, TouchButton* btn, juce::Rectangle<int>& nameOut)
-        {
-            auto inner = area.reduced (8, 6);
-            f->setBounds (inner.removeFromRight (54));
-            inner.removeFromRight (8);
-            btn->setBounds (inner.removeFromBottom (36));
-            nameOut = inner;
-        };
-        if (faders.size() >= 2 && buttons.size() >= 2)
-        {
-            layout (a, faders[0], buttons[0], nameArea);
-            layout (b, faders[1], buttons[1], nameAreaB);
-        }
+        // faders: [0]=layerA  [1]=layerB  [2]=VOL
+        // Right: VOL fader
+        if (faders.size() >= 3) faders[2]->setBounds (ctrl.removeFromRight (54));
+        ctrl.removeFromRight (6);
+
+        const int layerW = (ctrl.getWidth() - 100) / 2;
+        auto layerAreaA = ctrl.removeFromLeft (layerW);
+        blendBar        = ctrl.removeFromLeft (100).reduced (0, ctrl.getHeight() / 4);
+        auto layerAreaB = ctrl;
+
+        // Layer A: fader on left, name + change button on the rest
+        if (faders.size() >= 1) faders[0]->setBounds (layerAreaA.removeFromLeft (54));
+        layerAreaA.removeFromLeft (6);
+        if (changeA) changeA->setBounds (layerAreaA.removeFromBottom (34).reduced (0, 2));
+        nameArea = layerAreaA;
+
+        // Layer B: fader on right, name + change button on the rest
+        if (faders.size() >= 2) faders[1]->setBounds (layerAreaB.removeFromRight (54));
+        layerAreaB.removeFromRight (6);
+        if (changeB) changeB->setBounds (layerAreaB.removeFromBottom (34).reduced (0, 2));
+        nameAreaB = layerAreaB;
     }
-    else   // sampler and synth
+    else  // sampler or synth
     {
-        auto nav = r.removeFromTop (46);
-        if (prev && next)
+        // Far right: VOL fader (always last)
+        if (! faders.isEmpty()) faders.getLast()->setBounds (ctrl.removeFromRight (54));
+        ctrl.removeFromRight (6);
+
+        // Sampler: octave controls and piano leslie
+        if (desc.kind != "synth")
         {
-            prev->setBounds (nav.removeFromLeft (46));
-            next->setBounds (nav.removeFromRight (46));
+            if (octDown && octUp)
+            {
+                auto octArea = ctrl.removeFromRight (110);
+                ctrl.removeFromRight (6);
+                octDown->setBounds (octArea.removeFromLeft (36));
+                octUp->setBounds   (octArea.removeFromRight (36));
+                octaveLabel = octArea;
+            }
+            if (! pianoLeslie.empty())
+            {
+                auto leslieArea = ctrl.removeFromLeft (192);
+                ctrl.removeFromLeft (8);
+                const int bw = (leslieArea.getWidth() - 2 * 6) / 3;
+                for (int i = 0; i < (int) pianoLeslie.size(); ++i)
+                    pianoLeslie[(size_t) i]->setBounds (leslieArea.getX() + i * (bw + 6),
+                                                        leslieArea.getY(), bw, leslieArea.getHeight());
+            }
         }
-        nameArea = nav.reduced (6, 0);
-        r.removeFromTop (6);
-        if (octDown && octUp)
-        {
-            auto row = r.removeFromBottom (34);
-            r.removeFromBottom (6);
-            octDown->setBounds (row.removeFromLeft (46));
-            octUp->setBounds (row.removeFromRight (46));
-            octaveLabel = row;
-        }
-        const int n = juce::jmax (1, faders.size());
+
+        // Remaining faders (all except the last VOL)
+        const int n   = juce::jmax (1, faders.size() - 1);
         const int gap = 6;
-        const int w = (r.getWidth() - gap * (n - 1)) / n;
-        for (int i = 0; i < faders.size(); ++i)
-            faders[i]->setBounds (r.getX() + i * (w + gap), r.getY(), w, r.getHeight());
-        sectionA = {};
+        const int w   = (ctrl.getWidth() - gap * (n - 1)) / n;
+        for (int i = 0; i < faders.size() - 1; ++i)
+            faders[i]->setBounds (ctrl.getX() + i * (w + gap), ctrl.getY(), w, ctrl.getHeight());
     }
 }
 
-juce::Rectangle<int> PartPanel::leslieBounds() const
-{
-    juce::Rectangle<int> r;
-    for (auto* b : leslie) r = r.isEmpty() ? b->getBounds() : r.getUnion (b->getBounds());
-    return r;
-}
+// ---- MIDI learn ------------------------------------------------------------------------------
 
 void PartPanel::mouseDown (const juce::MouseEvent& e)
 {
@@ -415,7 +519,11 @@ void PartPanel::mouseDown (const juce::MouseEvent& e)
             services.router.setLearnTarget (index, t.second);
             return;
         }
-    if (leslieBounds().contains (e.getPosition()))
+    // Combined leslie area
+    juce::Rectangle<int> lr;
+    for (auto* b : leslie)       lr = lr.isEmpty() ? b->getBounds() : lr.getUnion (b->getBounds());
+    for (auto* b : pianoLeslie)  lr = lr.isEmpty() ? b->getBounds() : lr.getUnion (b->getBounds());
+    if (! lr.isEmpty() && lr.contains (e.getPosition()))
         services.router.setLearnTarget (index, "leslie");
 }
 
@@ -431,81 +539,115 @@ void PartPanel::paintOverChildren (juce::Graphics& g)
     };
     for (int i = 0; i < faders.size(); ++i) mark (faders[i]->getBounds(), faderParams[i]);
     for (auto& t : toggles) mark (t.first->getBounds(), t.second);
-    if (! leslie.empty()) mark (leslieBounds(), "leslie");
+    juce::Rectangle<int> lr;
+    for (auto* b : leslie)      lr = lr.isEmpty() ? b->getBounds() : lr.getUnion (b->getBounds());
+    for (auto* b : pianoLeslie) lr = lr.isEmpty() ? b->getBounds() : lr.getUnion (b->getBounds());
+    if (! lr.isEmpty()) mark (lr, "leslie");
 }
+
+// ---- Painting --------------------------------------------------------------------------------
 
 void PartPanel::paint (juce::Graphics& g)
 {
     drawPanel (g, getLocalBounds());
 
-    // header
-    g.setColour (Theme::fg);
-    g.setFont (Theme::font (22.0f));
-    g.drawFittedText (titleText.toUpperCase(), headerArea.withTrimmedRight (70), juce::Justification::centredLeft, 1, 0.7f);
+    // Separator below header
+    g.setColour (Theme::line);
+    g.fillRect (getLocalBounds().getX() + 4, controlsArea.getY() - 2, getLocalBounds().getWidth() - 8, 1);
+
+    // KB activity dot + name
+    const bool active = services.router.millisecondsSinceActivity (index) < 150.0;
+    g.setColour (active ? Theme::green : juce::Colour (0xff2a2e36));
+    g.fillEllipse ((float) kbArea.getX() + 8.0f, (float) kbArea.getCentreY() - 5.0f, 10.0f, 10.0f);
+    const juce::String kbName = services.router.getDeviceName (index);
+    g.setColour (active ? Theme::fg : Theme::dim);
+    g.setFont (Theme::mono (10.5f));
+    g.drawFittedText ("KB" + juce::String (index + 1) + "  " + (kbName.isEmpty() ? "-" : kbName),
+                      kbArea.withTrimmedLeft (22).reduced (2, 0), juce::Justification::centredLeft, 1);
+
+    // Preset / sound name in the centre of the header
+    if (navTextArea.getWidth() > 10)
+    {
+        g.setColour (Theme::fg);
+        g.setFont (Theme::font (17.0f));
+        g.drawFittedText (navText.toUpperCase(), navTextArea.reduced (4, 0), juce::Justification::centred, 1, 0.75f);
+    }
+
+    // Instrument type badge
+    if (typeArea.getWidth() > 10)
+    {
+        const auto typeStr = desc.kind == "mellotron" ? "MELLOTRON"
+                           : desc.kind == "organ"     ? "ORGAN"
+                           : desc.kind == "farfisa"   ? "FARFISA"
+                           : desc.kind == "synth"     ? "SYNTH"
+                           : "PIANO";
+        g.setColour (Theme::dim);
+        g.setFont (Theme::mono (10.5f));
+        g.drawText (typeStr, typeArea.reduced (4, 0), juce::Justification::centredLeft);
+    }
+
+    // KB/CH info
     g.setColour (Theme::dim);
     g.setFont (Theme::mono (10.0f));
-    g.drawText ("KB" + juce::String (index + 1) + " - CH" + juce::String (index + 1), headerArea, juce::Justification::centredRight);
-    g.setColour (Theme::line);
-    g.fillRect (headerArea.getX(), headerArea.getBottom() + 1, headerArea.getWidth(), 1);
+    g.drawText ("KB" + juce::String (index + 1) + " - CH" + juce::String (index + 1),
+                chArea.reduced (2, 0), juce::Justification::centredRight);
+
+    // ---- Instrument-specific overlay drawing ----------------------------
 
     if (desc.kind == "organ")
     {
-        drawSectionLabel (g, sectionA, sectionAText);
-        drawSectionLabel (g, sectionB, sectionBText);
-        drawSectionLabel (g, sectionC, sectionCText);
-    }
-    else if (desc.kind == "farfisa")
-    {
-        drawSectionLabel (g, sectionA, sectionAText);
+        // "mod wheel  CC1" caption under the leslie buttons
+        g.setColour (Theme::dim);
+        g.setFont (Theme::mono (9.0f));
+        g.drawText ("mod wheel  CC1", organLeslieLabel, juce::Justification::centred);
     }
     else if (desc.kind == "mellotron")
     {
-        auto paintLayer = [&] (juce::Rectangle<int> area, juce::Rectangle<int> nameRect, const juce::String& title, const juce::File& f)
+        // Layer A name text
         {
-            drawPanel (g, area, Theme::panel2);
+            auto a = nameArea;
             g.setColour (Theme::dim);
-            g.setFont (Theme::mono (10.0f));
-            g.drawText (title, nameRect.removeFromTop (14), juce::Justification::centredLeft);
+            g.setFont (Theme::mono (9.5f));
+            g.drawText ("LAYER A", a.removeFromTop (14), juce::Justification::centredLeft);
             g.setColour (Theme::fg);
-            g.setFont (Theme::font (22.0f));
-            g.drawFittedText (SoundLibrary::cleanName (f).toUpperCase(), nameRect, juce::Justification::topLeft, 2);
-        };
-        paintLayer (sectionA, nameArea, "LAYER A", desc.layerA);
-        paintLayer (sectionB, nameAreaB, "LAYER B", desc.layerB);
-
-        const float a = part().getParameter ("layerA", 0.85f), b = part().getParameter ("layerB", 0.4f);
-        const float sum = juce::jmax (0.001f, a + b);
-        const int pa = juce::roundToInt (a / sum * 100.0f);
-        auto bar = blendBar.toFloat();
-        g.setColour (juce::Colour (0xff0e1013));
-        g.fillRoundedRectangle (bar, 4.0f);
-        g.setColour (Theme::blue.withAlpha (0.8f));
-        g.fillRoundedRectangle (bar.withWidth (bar.getWidth() * pa / 100.0f), 4.0f);
-        g.setColour (Theme::line);
-        g.drawRoundedRectangle (bar, 4.0f, 1.0f);
-        g.setColour (Theme::fg);
-        g.setFont (Theme::mono (11.0f));
-        g.drawText ("BLEND A " + juce::String (pa) + "% / B " + juce::String (100 - pa) + "%", blendBar, juce::Justification::centred);
+            g.setFont (Theme::font (15.0f));
+            g.drawFittedText (SoundLibrary::cleanName (desc.layerA).toUpperCase(), a, juce::Justification::topLeft, 2);
+        }
+        // Layer B name text
+        {
+            auto b = nameAreaB;
+            g.setColour (Theme::dim);
+            g.setFont (Theme::mono (9.5f));
+            g.drawText ("LAYER B", b.removeFromTop (14), juce::Justification::centredLeft);
+            g.setColour (Theme::fg);
+            g.setFont (Theme::font (15.0f));
+            g.drawFittedText (SoundLibrary::cleanName (desc.layerB).toUpperCase(), b, juce::Justification::topLeft, 2);
+        }
+        // Blend bar
+        {
+            const float a  = part().getParameter ("layerA", 0.85f);
+            const float b  = part().getParameter ("layerB", 0.4f);
+            const float sm = juce::jmax (0.001f, a + b);
+            const int   pa = juce::roundToInt (a / sm * 100.0f);
+            auto bar = blendBar.toFloat();
+            g.setColour (juce::Colour (0xff0e1013));
+            g.fillRoundedRectangle (bar, 4.0f);
+            g.setColour (Theme::blue.withAlpha (0.8f));
+            g.fillRoundedRectangle (bar.withWidth (bar.getWidth() * pa / 100.0f), 4.0f);
+            g.setColour (Theme::line);
+            g.drawRoundedRectangle (bar, 4.0f, 1.0f);
+            g.setColour (Theme::fg);
+            g.setFont (Theme::mono (10.0f));
+            g.drawText ("A " + juce::String (pa) + "% / B " + juce::String (100 - pa) + "%",
+                        blendBar, juce::Justification::centred);
+        }
     }
-    else
+    else if (octDown)
     {
-        // sound name between the arrows
-        juce::String name;
-        if (desc.kind == "synth")
-        {
-            const int n = InstrumentFactory::synthPresetCount();
-            name = InstrumentFactory::synthPresetName (juce::jlimit (0, n - 1, (int) (part().getParameter ("preset", 0.0f) * (float) n)));
-        }
-        else name = SoundLibrary::cleanName (desc.sfz);
-        g.setColour (Theme::fg);
-        g.setFont (Theme::font (20.0f));
-        g.drawFittedText (name.toUpperCase(), nameArea, juce::Justification::centred, 2);
-        if (octDown)
-        {
-            const int o = octaveShown();
-            g.setColour (o == 0 ? Theme::dim : Theme::amber);
-            g.setFont (Theme::mono (13.0f));
-            g.drawText ("OCTAVE " + juce::String (o > 0 ? "+" : "") + juce::String (o), octaveLabel, juce::Justification::centred);
-        }
+        const int o = octaveShown();
+        g.setColour (o == 0 ? Theme::dim : Theme::amber);
+        g.setFont (Theme::mono (11.0f));
+        g.drawText ("OCT " + juce::String (o > 0 ? "+" : "") + juce::String (o),
+                    octaveLabel, juce::Justification::centred);
     }
 }

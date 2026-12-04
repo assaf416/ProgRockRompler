@@ -16,15 +16,14 @@ void PerformScreen::refresh() { for (auto* p : panels) p->refresh(); }
 
 void PerformScreen::resized()
 {
-    auto r = getLocalBounds().reduced (8);
-    const int gap = 8;
-    // the first part is wider: it holds the nine drawbars
-    const int unit = (r.getWidth() - gap * 2) * 100 / 325;
-    panels[0]->setBounds (r.removeFromLeft (unit * 125 / 100));
-    r.removeFromLeft (gap);
-    panels[1]->setBounds (r.removeFromLeft (unit));
-    r.removeFromLeft (gap);
-    panels[2]->setBounds (r);
+    auto r = getLocalBounds().reduced (6);
+    const int gap = 5;
+    const int rowH = (r.getHeight() - gap * (panels.size() - 1)) / juce::jmax (1, panels.size());
+    for (int i = 0; i < panels.size(); ++i)
+    {
+        panels[i]->setBounds (r.removeFromTop (rowH));
+        if (i < panels.size() - 1) r.removeFromTop (gap);
+    }
 }
 
 // ============================== Sounds =======================================================

@@ -12,4 +12,12 @@ namespace InstrumentFactory
     int synthPresetCount();
     float synthPresetValue (int index);
     juce::String synthPresetName (int index);
+
+    /** Classic Hammond drawbar registrations. */
+    int organPresetCount();
+    juce::String organPresetName (int index);
+    /** Apply a preset to the part (sets drawbars, leslie, percussion, vibrato). */
+    void applyOrganPreset (Part& part, int index);
+    /** Return the index of the currently loaded organ preset (-1 if unknown / custom). */
+    int organPresetIndex (const Part& part);
 }
