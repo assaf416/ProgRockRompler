@@ -16,9 +16,9 @@ void PerformScreen::refresh() { for (auto* p : panels) p->refresh(); }
 
 void PerformScreen::resized()
 {
-    auto r = getLocalBounds().reduced (6);
-    const int gap = 5;
-    const int rowH = (r.getHeight() - gap * (panels.size() - 1)) / juce::jmax (1, panels.size());
+    auto r = getLocalBounds().reduced (6, 8);
+    constexpr int rowH = 56;
+    constexpr int gap  = 6;
     for (int i = 0; i < panels.size(); ++i)
     {
         panels[i]->setBounds (r.removeFromTop (rowH));
@@ -45,18 +45,13 @@ SoundsScreen::SoundsScreen (Services& s) : services (s)
         {
             target = i;
             for (int k = 0; k < targetButtons.size(); ++k) targetButtons[k]->setToggleState (k == i, juce::dontSendNotification);
-            loadButton.setButtonText ("Load to KB" + juce::String (i + 1));
         };
         addAndMakeVisible (b);
     }
     targetButtons[0]->setToggleState (true, juce::dontSendNotification);
 
-    list.onSelect = [this] (int) { repaint(); };
+    list.onSelect = [this] (int) { loadSelected(); repaint(); };
     addAndMakeVisible (list);
-    loadButton.onColour = Theme::amber;
-    loadButton.setToggleState (true, juce::dontSendNotification);
-    loadButton.onClick = [this] { loadSelected(); };
-    addAndMakeVisible (loadButton);
     showCategory (3);       // Organs first: the Hammond is the headline sound
 }
 
@@ -116,8 +111,6 @@ void SoundsScreen::resized()
     for (int i = 0; i < targetButtons.size(); ++i)
         targetButtons[i]->setBounds (row.getX() + i * (bw + 6), row.getY(), bw, row.getHeight());
     right.removeFromTop (8);
-    loadButton.setBounds (right.removeFromBottom (52));
-    right.removeFromBottom (8);
     infoArea = right;
 }
 

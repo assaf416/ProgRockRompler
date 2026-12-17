@@ -177,6 +177,74 @@ private:
     int selected = -1;
 };
 
+/** Compact horizontal slider – used for volume and pan in the rack strip. */
+class HSlider : public juce::Component
+{
+public:
+    std::function<void (float)> onChange;
+    juce::Colour colour = Theme::amber;
+    juce::String label;
+    bool centred = false;   // pan mode: bar grows from centre outward
+
+    void setValue (float v)
+    {
+        v = juce::jlimit (0.0f, 1.0f, v);
+        if (std::abs (v - value) > 1.0e-4f) { value = v; repaint(); }
+    }
+    float getValue() const  { return value; }
+    bool  isDragging() const { return dragging; }
+
+    void paint (juce::Graphics& g) override
+    {
+        auto b = getLocalBounds();
+        auto labArea = label.isEmpty() ? juce::Rectangle<int>() : b.removeFromTop (14);
+        auto track   = b.reduced (0, (b.getHeight() - 10) / 2);   // 10px tall bar
+
+        g.setColour (juce::Colour (0xff0e1013));
+        g.fillRoundedRectangle (track.toFloat(), 3.0f);
+
+        if (centred)
+        {
+            const float cx = track.getX() + track.getWidth() * 0.5f;
+            const float dx = (value - 0.5f) * track.getWidth();
+            auto filled = juce::Rectangle<float> (dx >= 0 ? cx : cx + dx, (float) track.getY(),
+                                                  std::abs (dx), (float) track.getHeight());
+            g.setColour (colour.withAlpha (0.9f));
+            g.fillRoundedRectangle (filled, 3.0f);
+        }
+        else
+        {
+            auto filled = track.toFloat().withWidth (track.getWidth() * value);
+            g.setColour (colour.withAlpha (0.9f));
+            g.fillRoundedRectangle (filled, 3.0f);
+        }
+        g.setColour (Theme::line);
+        g.drawRoundedRectangle (track.toFloat(), 3.0f, 1.0f);
+
+        if (! label.isEmpty())
+        {
+            g.setColour (Theme::dim);
+            g.setFont (Theme::mono (10.5f));
+            g.drawText (label, labArea, juce::Justification::centredLeft);
+        }
+    }
+
+    void mouseDown (const juce::MouseEvent& e) override { dragging = true; move (e); }
+    void mouseDrag (const juce::MouseEvent& e) override { move (e); }
+    void mouseUp   (const juce::MouseEvent&)   override { dragging = false; }
+
+private:
+    void move (const juce::MouseEvent& e)
+    {
+        const float w = (float) getWidth();
+        if (w <= 0.0f) return;
+        setValue (e.position.x / w);
+        if (onChange) onChange (value);
+    }
+    float value   = 0.5f;
+    bool  dragging = false;
+};
+
 /** Rounded dark panel used behind a group of controls. */
 inline void drawPanel (juce::Graphics& g, juce::Rectangle<int> r, juce::Colour fill = Theme::panel)
 {

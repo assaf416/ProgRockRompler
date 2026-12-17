@@ -53,6 +53,8 @@ private:
     mutable juce::CriticalSection paramLock;
     std::map<juce::String, float> params;
     std::atomic<int> version { 0 };
+    std::atomic<float> pan { 0.5f };  // 0=hard left, 0.5=centre, 1=hard right
     double sampleRate = 48000.0;
     int blockSize = 512;
+    juce::AudioBuffer<float> partBuf;  // instrument renders here; Part applies pan to main mix
 };

@@ -27,7 +27,6 @@ private:
     juce::OwnedArray<TouchButton> categoryButtons;
     ItemList list;
     juce::OwnedArray<TouchButton> targetButtons;
-    TouchButton loadButton { "Load to KB1" };
     std::vector<const SoundEntry*> shown;
     int category = 0, target = 0;
     juce::Rectangle<int> infoArea, targetArea;
