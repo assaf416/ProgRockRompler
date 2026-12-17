@@ -6,6 +6,7 @@ namespace
     struct FolderMap { const char* folder; const char* category; const char* label; };
 
     const FolderMap folders[] = {
+        { "NewSoundFont",          "Pianos",          "Grand Piano" },
         { "Bright_Upright_S",      "Pianos",          "Upright" },
         { "Cyberpunk_Upright",     "Pianos",          "Upright" },
         { "Rhodes_MKII_Piano",     "Electric Pianos", "Rhodes" },
