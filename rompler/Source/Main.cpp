@@ -28,16 +28,15 @@ private:
         {
             setUsingNativeTitleBar (true);
             setContentOwned (new MainComponent(), true);
+            centreWithSize (800, 480);
            #if JUCE_LINUX
-            setFullScreen (true);               // Pi touchscreen: 800x480 kiosk
             if (juce::SystemStats::getEnvironmentVariable ("ROMPLER_KIOSK", "").isNotEmpty())
             {
+                setFullScreen (true);
                 setUsingNativeTitleBar (false);
                 setTitleBarHeight (0);
-                getContentComponent()->setMouseCursor (juce::MouseCursor::NoCursor);   // finger only
+                getContentComponent()->setMouseCursor (juce::MouseCursor::NoCursor);
             }
-           #else
-            centreWithSize (800, 480);
            #endif
             setResizable (true, false);
             setVisible (true);

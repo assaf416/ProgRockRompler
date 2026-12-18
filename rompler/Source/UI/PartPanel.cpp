@@ -21,6 +21,26 @@ PartPanel::PartPanel (Services& s, int i) : services (s), index (i)
     panSlider.onChange = [this] (float v) { part().setParameter ("pan", v); };
     addAndMakeVisible (panSlider);
 
+    for (int slot = 0; slot < 2; ++slot)
+    {
+        fxBtn[slot].upperCase = false;
+        fxBtn[slot].onClick = [this, slot]
+        {
+            const int cur  = juce::roundToInt (part().getParameter ("fx" + juce::String (slot) + "Type", 0.0f));
+            const int next = (cur + 1) % Part::kFxCount;
+            part().setParameter ("fx" + juce::String (slot) + "Type", (float) next);
+            refresh();
+        };
+        addAndMakeVisible (fxBtn[slot]);
+
+        fxSlider[slot].colour = Theme::amber.withAlpha (0.75f);
+        fxSlider[slot].onChange = [this, slot] (float v)
+        {
+            part().setParameter ("fx" + juce::String (slot) + "Depth", v);
+        };
+        addAndMakeVisible (fxSlider[slot]);
+    }
+
     rebuild();
 }
 
@@ -91,6 +111,16 @@ void PartPanel::refresh()
     if (! volSlider.isDragging()) volSlider.setValue (part().getParameter ("level", 0.8f));
     if (! panSlider.isDragging()) panSlider.setValue (part().getParameter ("pan",   0.5f));
 
+    // Sync FX slots
+    for (int slot = 0; slot < 2; ++slot)
+    {
+        const int type = juce::roundToInt (part().getParameter ("fx" + juce::String (slot) + "Type", 0.0f));
+        fxBtn[slot].setButtonText (juce::String (Part::fxTypeName (type)));
+        fxBtn[slot].setToggleState (type != Part::kFxNone, juce::dontSendNotification);
+        if (! fxSlider[slot].isDragging())
+            fxSlider[slot].setValue (part().getParameter ("fx" + juce::String (slot) + "Depth", 0.0f));
+    }
+
     // Nav text
     juce::String newNav;
     if (desc.kind == "organ")
@@ -119,20 +149,30 @@ void PartPanel::resized()
 {
     auto full = getLocalBounds().reduced (3, 2);
 
-    // KB info area on the left
-    kbArea = full.removeFromLeft (140);
+    // KB info on the left
+    kbArea = full.removeFromLeft (120);
 
-    // VOL and PAN sliders on the right
-    auto sliderArea = full.removeFromRight (240);
-    const int sw = (sliderArea.getWidth() - 6) / 2;
-    panSlider.setBounds (sliderArea.removeFromLeft (sw));
-    sliderArea.removeFromLeft (6);
+    // VOL + PAN on the far right
+    auto sliderArea = full.removeFromRight (172);
+    panSlider.setBounds (sliderArea.removeFromLeft (84));
+    sliderArea.removeFromLeft (4);
     volSlider.setBounds (sliderArea);
 
-    // Nav buttons + sound name in the centre
+    // FX slots to the left of the sliders
+    // Each slot: type button (46px) + 2px + depth slider (60px) = 108px; gap 6px between slots
+    auto fxArea = full.removeFromRight (228);   // 2×108 + 12px gaps
+    fxBtn[0].setBounds (fxArea.removeFromLeft (46));
+    fxArea.removeFromLeft (2);
+    fxSlider[0].setBounds (fxArea.removeFromLeft (60));
+    fxArea.removeFromLeft (12);
+    fxBtn[1].setBounds (fxArea.removeFromLeft (46));
+    fxArea.removeFromLeft (2);
+    fxSlider[1].setBounds (fxArea.removeFromLeft (60));
+
+    // Nav arrows + sound name in the remaining centre
     full.removeFromLeft (4);
-    navPrev.setBounds (full.removeFromLeft (38));
-    navNext.setBounds (full.removeFromRight (38));
+    navPrev.setBounds (full.removeFromLeft (32));
+    navNext.setBounds (full.removeFromRight (32));
     full.removeFromLeft (4);
     full.removeFromRight (4);
     navTextArea = full;
@@ -147,6 +187,9 @@ void PartPanel::mouseDown (const juce::MouseEvent& e)
         { services.router.setLearnTarget (index, "level"); return; }
     if (panSlider.getBounds().contains (e.getPosition()))
         { services.router.setLearnTarget (index, "pan"); return; }
+    for (int slot = 0; slot < 2; ++slot)
+        if (fxSlider[slot].getBounds().contains (e.getPosition()))
+            { services.router.setLearnTarget (index, "fx" + juce::String (slot) + "Depth"); return; }
 }
 
 void PartPanel::paintOverChildren (juce::Graphics& g)
@@ -161,6 +204,8 @@ void PartPanel::paintOverChildren (juce::Graphics& g)
     };
     mark (volSlider.getBounds(), "level");
     mark (panSlider.getBounds(), "pan");
+    for (int slot = 0; slot < 2; ++slot)
+        mark (fxSlider[slot].getBounds(), "fx" + juce::String (slot) + "Depth");
 }
 
 // ---- Paint -----------------------------------------------------------------------------------

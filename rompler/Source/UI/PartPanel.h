@@ -34,6 +34,10 @@ private:
     // Per-strip sliders
     HSlider volSlider, panSlider;
 
+    // FX slots (type cycle button + depth slider)
+    TouchButton fxBtn[2]  { TouchButton ("---"), TouchButton ("---") };
+    HSlider     fxSlider[2];
+
     // Geometry
     juce::Rectangle<int> kbArea, navTextArea;
 

@@ -2,9 +2,11 @@
 #include "Instrument.h"
 #include <juce_audio_basics/juce_audio_basics.h>
 #include <juce_audio_devices/juce_audio_devices.h>
+#include <array>
 #include <map>
 #include <memory>
 #include <mutex>
+#include <vector>
 
 /** What a part is playing; enough to rebuild the instrument and to draw its controls. */
 struct PartDescriptor
@@ -19,6 +21,16 @@ struct PartDescriptor
 class Part
 {
 public:
+    // --- Per-strip effect types ---
+    static constexpr int kFxNone    = 0;
+    static constexpr int kFxTremolo = 1;
+    static constexpr int kFxChorus  = 2;
+    static constexpr int kFxPhaser  = 3;
+    static constexpr int kFxDelay   = 4;
+    static constexpr int kFxReverb  = 5;
+    static constexpr int kFxCount   = 6;
+    static const char* fxTypeName (int t);  // "---","TREM","CHO","PHA","DLY","VERB"
+
     Part();
 
     void prepare (double sampleRate, int maxBlockSize);
@@ -49,12 +61,38 @@ private:
     juce::MidiMessageCollector collector;
     std::unique_ptr<Instrument> instrument;
     PartDescriptor descriptor;
-    mutable std::mutex lock;          // swap only; try_lock in audio thread
+    mutable std::mutex lock;
     mutable juce::CriticalSection paramLock;
     std::map<juce::String, float> params;
     std::atomic<int> version { 0 };
-    std::atomic<float> pan { 0.5f };  // 0=hard left, 0.5=centre, 1=hard right
+    std::atomic<float> pan { 0.5f };
     double sampleRate = 48000.0;
     int blockSize = 512;
-    juce::AudioBuffer<float> partBuf;  // instrument renders here; Part applies pan to main mix
+    juce::AudioBuffer<float> partBuf;
+
+    // FX slots -----------------------------------------------------------------
+    struct FxCtrl {
+        std::atomic<int>   type  { 0 };
+        std::atomic<float> depth { 0.0f };
+    } fxCtrl[2];
+
+    struct AP {
+        float a = 0, x1 = 0, y1 = 0;
+        float process (float x) noexcept {
+            const float y = a * (x - y1) + x1; x1 = x; y1 = y; return y;
+        }
+        void reset() noexcept { x1 = 0; y1 = 0; }
+    };
+
+    struct FxState {
+        double phase = 0.0;
+        float  depthSmoothed = 0.0f;
+        int    writePos = 0;
+        std::vector<float> bufL, bufR;
+        std::array<AP, 4>  apL, apR;
+        juce::Reverb       reverb;
+        int    lastType = -1;
+    } fxState[2];
+
+    void applyFx (int slot, juce::AudioBuffer<float>& buf, int n);
 };
