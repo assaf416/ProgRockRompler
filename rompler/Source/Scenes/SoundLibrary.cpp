@@ -17,6 +17,7 @@ namespace
         { "drawbar-organ",         "Organs",          "sampled organ" },
         { "synthsect",             "Synths",          "sampled" },
         { "80s_okmoog_bass",       "Synths",          "sampled" },
+        { "ARP_ProSoloist",        "ARP Pro Soloist", "ARP Pro Soloist" },
     };
 }
 
@@ -33,7 +34,7 @@ juce::String SoundLibrary::cleanName (const juce::File& sfz)
 void SoundLibrary::scan (const juce::File& root)
 {
     entries.clear();
-    categoryNames = { "Pianos", "Electric Pianos", "Mellotron", "Organs", "Synths" };
+    categoryNames = { "Pianos", "Electric Pianos", "Mellotron", "Organs", "Synths", "ARP Pro Soloist" };
 
     // Live organ (setBfree) and synth presets (Obxd) first in their categories.
     {

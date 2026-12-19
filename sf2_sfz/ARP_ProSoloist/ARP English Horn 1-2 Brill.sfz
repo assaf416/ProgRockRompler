@@ -1,0 +1,69 @@
+// ARP Pro Soloist – ARP English Horn 1-2 Brill
+// 61 samples extracted from NKI monolith
+<control>
+default_path=../../sf2_wav/ARP_ProSoloist/ARP English Horn 1-2 Brill/
+
+<global>
+ampeg_release=0.6
+
+<region> lokey=0 hikey=36 pitch_keycenter=36 sample=note_036_C2.wav loop_mode=loop_continuous loop_start=38675 loop_end=115754
+<region> lokey=37 hikey=37 pitch_keycenter=37 sample=note_037_Cs2.wav loop_mode=loop_continuous loop_start=37911 loop_end=113644
+<region> lokey=38 hikey=38 pitch_keycenter=38 sample=note_038_D2.wav loop_mode=loop_continuous loop_start=37853 loop_end=113571
+<region> lokey=39 hikey=39 pitch_keycenter=39 sample=note_039_Ds2.wav loop_mode=loop_continuous loop_start=38539 loop_end=115593
+<region> lokey=40 hikey=40 pitch_keycenter=40 sample=note_040_E2.wav loop_mode=loop_continuous loop_start=38502 loop_end=115806
+<region> lokey=41 hikey=41 pitch_keycenter=41 sample=note_041_F2.wav loop_mode=loop_continuous loop_start=35808 loop_end=107893
+<region> lokey=42 hikey=42 pitch_keycenter=42 sample=note_042_Fs2.wav loop_mode=loop_continuous loop_start=35225 loop_end=105702
+<region> lokey=43 hikey=43 pitch_keycenter=43 sample=note_043_G2.wav loop_mode=loop_continuous loop_start=36550 loop_end=109306
+<region> lokey=44 hikey=44 pitch_keycenter=44 sample=note_044_Gs2.wav loop_mode=loop_continuous loop_start=35940 loop_end=107474
+<region> lokey=45 hikey=45 pitch_keycenter=45 sample=note_045_A2.wav loop_mode=loop_continuous loop_start=36464 loop_end=109795
+<region> lokey=46 hikey=46 pitch_keycenter=46 sample=note_046_As2.wav loop_mode=loop_continuous loop_start=36816 loop_end=110311
+<region> lokey=47 hikey=47 pitch_keycenter=47 sample=note_047_B2.wav loop_mode=loop_continuous loop_start=37056 loop_end=111040
+<region> lokey=48 hikey=48 pitch_keycenter=48 sample=note_048_C3.wav loop_mode=loop_continuous loop_start=37328 loop_end=111897
+<region> lokey=49 hikey=49 pitch_keycenter=49 sample=note_049_Cs3.wav loop_mode=loop_continuous loop_start=37611 loop_end=112803
+<region> lokey=50 hikey=50 pitch_keycenter=50 sample=note_050_D3.wav loop_mode=loop_continuous loop_start=38408 loop_end=115579
+<region> lokey=51 hikey=52 pitch_keycenter=51 sample=note_051_Ds3.wav loop_mode=loop_continuous loop_start=37430 loop_end=112436
+<region> lokey=53 hikey=53 pitch_keycenter=53 sample=note_053_F3.wav loop_mode=loop_continuous loop_start=35582 loop_end=106265
+<region> lokey=54 hikey=54 pitch_keycenter=54 sample=note_054_Fs3.wav loop_mode=loop_continuous loop_start=36819 loop_end=112492
+<region> lokey=55 hikey=55 pitch_keycenter=55 sample=note_055_G3.wav loop_mode=loop_continuous loop_start=36637 loop_end=111613
+<region> lokey=56 hikey=56 pitch_keycenter=56 sample=note_056_Gs3.wav loop_mode=loop_continuous loop_start=32508 loop_end=98329
+<region> lokey=57 hikey=57 pitch_keycenter=57 sample=note_057_A3.wav loop_mode=loop_continuous loop_start=37095 loop_end=107919
+<region> lokey=58 hikey=58 pitch_keycenter=58 sample=note_058_As3.wav loop_mode=loop_continuous loop_start=36509 loop_end=105295
+<region> lokey=59 hikey=59 pitch_keycenter=59 sample=note_059_B3.wav loop_mode=loop_continuous loop_start=35357 loop_end=104077
+<region> lokey=60 hikey=60 pitch_keycenter=60 sample=note_060_C4.wav loop_mode=loop_continuous loop_start=34899 loop_end=104697
+<region> lokey=61 hikey=61 pitch_keycenter=61 sample=note_061_Cs4.wav loop_mode=loop_continuous loop_start=38175 loop_end=108858
+<region> lokey=62 hikey=62 pitch_keycenter=62 sample=note_062_D4.wav loop_mode=loop_continuous loop_start=36614 loop_end=113056
+<region> lokey=63 hikey=63 pitch_keycenter=63 sample=note_063_Ds4.wav loop_mode=loop_continuous loop_start=37876 loop_end=113628
+<region> lokey=64 hikey=64 pitch_keycenter=64 sample=note_064_E4.wav loop_mode=loop_continuous loop_start=37150 loop_end=111273
+<region> lokey=65 hikey=66 pitch_keycenter=65 sample=note_065_F4.wav loop_mode=loop_continuous loop_start=38022 loop_end=114067
+<region> lokey=67 hikey=67 pitch_keycenter=67 sample=note_067_G4.wav loop_mode=loop_continuous loop_start=37137 loop_end=111412
+<region> lokey=68 hikey=68 pitch_keycenter=68 sample=note_068_Gs4.wav loop_mode=loop_continuous loop_start=35914 loop_end=113776
+<region> lokey=69 hikey=69 pitch_keycenter=69 sample=note_069_A4.wav loop_mode=loop_continuous loop_start=37947 loop_end=112680
+<region> lokey=70 hikey=70 pitch_keycenter=70 sample=note_070_As4.wav loop_mode=loop_continuous loop_start=38592 loop_end=115777
+<region> lokey=71 hikey=71 pitch_keycenter=71 sample=note_071_B4.wav loop_mode=loop_continuous loop_start=37596 loop_end=110750
+<region> lokey=72 hikey=72 pitch_keycenter=72 sample=note_072_C5.wav loop_mode=loop_continuous loop_start=39874 loop_end=113698
+<region> lokey=73 hikey=73 pitch_keycenter=73 sample=note_073_Cs5.wav loop_mode=loop_continuous loop_start=36030 loop_end=113392
+<region> lokey=74 hikey=74 pitch_keycenter=74 sample=note_074_D5.wav loop_mode=loop_continuous loop_start=37914 loop_end=108957
+<region> lokey=75 hikey=75 pitch_keycenter=75 sample=note_075_Ds5.wav loop_mode=loop_continuous loop_start=34467 loop_end=109279
+<region> lokey=76 hikey=76 pitch_keycenter=76 sample=note_076_E5.wav loop_mode=loop_continuous loop_start=35455 loop_end=105690
+<region> lokey=77 hikey=77 pitch_keycenter=77 sample=note_077_F5.wav loop_mode=loop_continuous loop_start=39805 loop_end=119415
+<region> lokey=78 hikey=78 pitch_keycenter=78 sample=note_078_Fs5.wav loop_mode=loop_continuous loop_start=36383 loop_end=110104
+<region> lokey=79 hikey=79 pitch_keycenter=79 sample=note_079_G5.wav loop_mode=loop_continuous loop_start=37128 loop_end=115387
+<region> lokey=80 hikey=80 pitch_keycenter=80 sample=note_080_Gs5.wav loop_mode=loop_continuous loop_start=38262 loop_end=115556
+<region> lokey=81 hikey=81 pitch_keycenter=81 sample=note_081_A5.wav loop_mode=loop_continuous loop_start=38521 loop_end=116025
+<region> lokey=82 hikey=82 pitch_keycenter=82 sample=note_082_As5.wav loop_mode=loop_continuous loop_start=38159 loop_end=115346
+<region> lokey=83 hikey=83 pitch_keycenter=83 sample=note_083_B5.wav loop_mode=loop_continuous loop_start=40347 loop_end=119155
+<region> lokey=84 hikey=84 pitch_keycenter=84 sample=note_084_C6.wav loop_mode=loop_continuous loop_start=36452 loop_end=109357
+<region> lokey=85 hikey=85 pitch_keycenter=85 sample=note_085_Cs6.wav loop_mode=loop_continuous loop_start=37404 loop_end=112213
+<region> lokey=86 hikey=86 pitch_keycenter=86 sample=note_085_Cs6.wav loop_mode=loop_continuous loop_start=37385 loop_end=111063
+<region> lokey=87 hikey=87 pitch_keycenter=87 sample=note_085_Cs6.wav loop_mode=loop_continuous loop_start=38019 loop_end=113475
+<region> lokey=88 hikey=88 pitch_keycenter=88 sample=note_086_D6.wav loop_mode=loop_continuous loop_start=40078 loop_end=120185
+<region> lokey=89 hikey=89 pitch_keycenter=89 sample=note_087_Ds6.wav loop_mode=loop_continuous loop_start=36647 loop_end=111138
+<region> lokey=90 hikey=90 pitch_keycenter=90 sample=note_088_E6.wav loop_mode=loop_continuous loop_start=39743 loop_end=119908
+<region> lokey=91 hikey=91 pitch_keycenter=91 sample=note_089_F6.wav loop_mode=loop_continuous loop_start=38059 loop_end=112141
+<region> lokey=92 hikey=92 pitch_keycenter=92 sample=note_090_Fs6.wav loop_mode=loop_continuous loop_start=36029 loop_end=115127
+<region> lokey=93 hikey=93 pitch_keycenter=93 sample=note_091_G6.wav loop_mode=loop_continuous loop_start=39346 loop_end=118470
+<region> lokey=94 hikey=94 pitch_keycenter=94 sample=note_092_Gs6.wav loop_mode=loop_continuous loop_start=42361 loop_end=122548
+<region> lokey=95 hikey=95 pitch_keycenter=95 sample=note_093_A6.wav loop_mode=loop_continuous loop_start=41169 loop_end=119307
+<region> lokey=96 hikey=96 pitch_keycenter=96 sample=note_094_As6.wav loop_mode=loop_continuous loop_start=37795 loop_end=116608
+<region> lokey=97 hikey=97 pitch_keycenter=97 sample=note_095_B6.wav loop_mode=loop_continuous loop_start=39673 loop_end=113324
+<region> lokey=98 hikey=127 pitch_keycenter=98 sample=note_096_C7.wav loop_mode=loop_continuous loop_start=39195 loop_end=118272
