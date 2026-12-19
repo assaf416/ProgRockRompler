@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecentSampler pluginVersion="1">
+  <!-- ARP Pro Soloist – ARP Buzz Bassoon -->
+  <!-- 61 samples, chromatic mapping -->
+
+  <ui width="812" height="375" bgColor="ff0c0d10" bgImage="">
+    <tab name="main">
+      <!-- Title -->
+      <label x="10" y="8" width="400" height="22"
+             text="ARP Pro Soloist  ·  ARP Buzz Bassoon"
+             textColor="fff2a33a" fontSize="16" fontStyle="bold"/>
+      <!-- ADSR knobs -->
+      <labeled-knob x="20"  y="50" label="Attack"  type="float"
+        minValue="0.0" maxValue="4.0"  value="0.01"
+        parameterName="ENV_ATTACK"  style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="110" y="50" label="Decay"   type="float"
+        minValue="0.0" maxValue="4.0"  value="0.1"
+        parameterName="ENV_DECAY"   style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="200" y="50" label="Sustain" type="float"
+        minValue="0.0" maxValue="1.0"  value="1.0"
+        parameterName="ENV_SUSTAIN" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="290" y="50" label="Release" type="float"
+        minValue="0.0" maxValue="8.0"  value="0.6"
+        parameterName="ENV_RELEASE" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <!-- FX knobs -->
+      <labeled-knob x="430" y="50" label="Reverb"  type="float"
+        minValue="0.0" maxValue="1.0"  value="0.0"
+        parameterName="FX_REVERB_WET" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="520" y="50" label="Chorus"  type="float"
+        minValue="0.0" maxValue="1.0"  value="0.0"
+        parameterName="FX_CHORUS_MIX" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="610" y="50" label="Low Pass" type="float"
+        minValue="200" maxValue="22000" value="22000"
+        parameterName="FX_FILTER_FREQ" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="700" y="50" label="Volume" type="float"
+        minValue="0.0" maxValue="1.0"  value="0.8"
+        parameterName="MASTER_VOLUME" style="round_rect" textColor="fff2a33a" textSize="11"/>
+    </tab>
+  </ui>
+
+  <groups>
+    <group ampVelTrack="1.0"
+           attack="{ENV_ATTACK}" decay="{ENV_DECAY}"
+           sustain="{ENV_SUSTAIN}" release="{ENV_RELEASE}"
+           volume="{MASTER_VOLUME}">
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_028_E1.wav" rootNote="28" loNote="0" hiNote="28" volume="1.0" loopEnabled="1" loopStart="86957" loopEnd="259448" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_028_E1.wav" rootNote="29" loNote="29" hiNote="29" volume="1.0" loopEnabled="1" loopStart="86380" loopEnd="259801" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_029_F1.wav" rootNote="30" loNote="30" hiNote="30" volume="1.0" loopEnabled="1" loopStart="85158" loopEnd="255941" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_030_Fs1.wav" rootNote="31" loNote="31" hiNote="31" volume="1.0" loopEnabled="1" loopStart="86357" loopEnd="258323" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_031_G1.wav" rootNote="32" loNote="32" hiNote="32" volume="1.0" loopEnabled="1" loopStart="85983" loopEnd="256991" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_032_Gs1.wav" rootNote="33" loNote="33" hiNote="33" volume="1.0" loopEnabled="1" loopStart="86437" loopEnd="260590" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_033_A1.wav" rootNote="34" loNote="34" hiNote="34" volume="1.0" loopEnabled="1" loopStart="86719" loopEnd="259897" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_034_As1.wav" rootNote="35" loNote="35" hiNote="35" volume="1.0" loopEnabled="1" loopStart="82504" loopEnd="248097" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_035_B1.wav" rootNote="36" loNote="36" hiNote="36" volume="1.0" loopEnabled="1" loopStart="87064" loopEnd="262038" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_036_C2.wav" rootNote="37" loNote="37" hiNote="37" volume="1.0" loopEnabled="1" loopStart="87020" loopEnd="262427" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_037_Cs2.wav" rootNote="38" loNote="38" hiNote="38" volume="1.0" loopEnabled="1" loopStart="83606" loopEnd="250200" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_038_D2.wav" rootNote="39" loNote="39" hiNote="39" volume="1.0" loopEnabled="1" loopStart="86553" loopEnd="259677" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_039_Ds2.wav" rootNote="40" loNote="40" hiNote="40" volume="1.0" loopEnabled="1" loopStart="83388" loopEnd="249059" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_040_E2.wav" rootNote="41" loNote="41" hiNote="41" volume="1.0" loopEnabled="1" loopStart="85156" loopEnd="254188" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_041_F2.wav" rootNote="42" loNote="42" hiNote="42" volume="1.0" loopEnabled="1" loopStart="86352" loopEnd="261198" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_042_Fs2.wav" rootNote="43" loNote="43" hiNote="43" volume="1.0" loopEnabled="1" loopStart="85970" loopEnd="253896" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_043_G2.wav" rootNote="44" loNote="44" hiNote="44" volume="1.0" loopEnabled="1" loopStart="85731" loopEnd="257109" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_044_Gs2.wav" rootNote="45" loNote="45" hiNote="45" volume="1.0" loopEnabled="1" loopStart="86377" loopEnd="261063" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_045_A2.wav" rootNote="46" loNote="46" hiNote="46" volume="1.0" loopEnabled="1" loopStart="86742" loopEnd="260764" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_046_As2.wav" rootNote="47" loNote="47" hiNote="47" volume="1.0" loopEnabled="1" loopStart="84909" loopEnd="254503" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_047_B2.wav" rootNote="48" loNote="48" hiNote="48" volume="1.0" loopEnabled="1" loopStart="81836" loopEnd="250875" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_048_C3.wav" rootNote="49" loNote="49" hiNote="49" volume="1.0" loopEnabled="1" loopStart="86210" loopEnd="260573" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_049_Cs3.wav" rootNote="50" loNote="50" hiNote="50" volume="1.0" loopEnabled="1" loopStart="83527" loopEnd="252277" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_050_D3.wav" rootNote="51" loNote="51" hiNote="51" volume="1.0" loopEnabled="1" loopStart="86000" loopEnd="259503" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_051_Ds3.wav" rootNote="52" loNote="52" hiNote="52" volume="1.0" loopEnabled="1" loopStart="86918" loopEnd="259050" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_052_E3.wav" rootNote="53" loNote="53" hiNote="53" volume="1.0" loopEnabled="1" loopStart="86066" loopEnd="258112" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_053_F3.wav" rootNote="54" loNote="54" hiNote="54" volume="1.0" loopEnabled="1" loopStart="87189" loopEnd="262069" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_054_Fs3.wav" rootNote="55" loNote="55" hiNote="55" volume="1.0" loopEnabled="1" loopStart="85069" loopEnd="255043" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_055_G3.wav" rootNote="56" loNote="56" hiNote="56" volume="1.0" loopEnabled="1" loopStart="87546" loopEnd="267774" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_056_Gs3.wav" rootNote="57" loNote="57" hiNote="57" volume="1.0" loopEnabled="1" loopStart="85652" loopEnd="256957" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_057_A3.wav" rootNote="58" loNote="58" hiNote="58" volume="1.0" loopEnabled="1" loopStart="84660" loopEnd="253980" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_058_As3.wav" rootNote="59" loNote="59" hiNote="59" volume="1.0" loopEnabled="1" loopStart="86315" loopEnd="256961" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_059_B3.wav" rootNote="60" loNote="60" hiNote="60" volume="1.0" loopEnabled="1" loopStart="84303" loopEnd="254043" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="61" loNote="61" hiNote="61" volume="1.0" loopEnabled="1" loopStart="85490" loopEnd="257660" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="62" loNote="62" hiNote="62" volume="1.0" loopEnabled="1" loopStart="85721" loopEnd="256585" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="63" loNote="63" hiNote="63" volume="1.0" loopEnabled="1" loopStart="87847" loopEnd="266404" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="64" loNote="64" hiNote="64" volume="1.0" loopEnabled="1" loopStart="85866" loopEnd="258032" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="65" loNote="65" hiNote="65" volume="1.0" loopEnabled="1" loopStart="90026" loopEnd="269057" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="66" loNote="66" hiNote="66" volume="1.0" loopEnabled="1" loopStart="86357" loopEnd="258690" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="67" loNote="67" hiNote="67" volume="1.0" loopEnabled="1" loopStart="88783" loopEnd="267895" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="68" loNote="68" hiNote="68" volume="1.0" loopEnabled="1" loopStart="85044" loopEnd="257277" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="69" loNote="69" hiNote="69" volume="1.0" loopEnabled="1" loopStart="93567" loopEnd="281068" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="70" loNote="70" hiNote="70" volume="1.0" loopEnabled="1" loopStart="83403" loopEnd="250016" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="71" loNote="71" hiNote="71" volume="1.0" loopEnabled="1" loopStart="87291" loopEnd="262760" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="72" loNote="72" hiNote="72" volume="1.0" loopEnabled="1" loopStart="86242" loopEnd="258663" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="73" loNote="73" hiNote="73" volume="1.0" loopEnabled="1" loopStart="87852" loopEnd="263356" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="74" loNote="74" hiNote="74" volume="1.0" loopEnabled="1" loopStart="86449" loopEnd="258621" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="75" loNote="75" hiNote="75" volume="1.0" loopEnabled="1" loopStart="86976" loopEnd="260339" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_060_C4.wav" rootNote="76" loNote="76" hiNote="76" volume="1.0" loopEnabled="1" loopStart="90769" loopEnd="271650" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_061_Cs4.wav" rootNote="77" loNote="77" hiNote="77" volume="1.0" loopEnabled="1" loopStart="86462" loopEnd="257779" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_062_D4.wav" rootNote="78" loNote="78" hiNote="78" volume="1.0" loopEnabled="1" loopStart="87697" loopEnd="262023" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_063_Ds4.wav" rootNote="79" loNote="79" hiNote="79" volume="1.0" loopEnabled="1" loopStart="85571" loopEnd="256713" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_064_E4.wav" rootNote="80" loNote="80" hiNote="80" volume="1.0" loopEnabled="1" loopStart="87072" loopEnd="261995" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_065_F4.wav" rootNote="81" loNote="81" hiNote="81" volume="1.0" loopEnabled="1" loopStart="86582" loopEnd="259747" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_066_Fs4.wav" rootNote="82" loNote="82" hiNote="82" volume="1.0" loopEnabled="1" loopStart="82770" loopEnd="253638" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_067_G4.wav" rootNote="83" loNote="83" hiNote="83" volume="1.0" loopEnabled="1" loopStart="86179" loopEnd="258538" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_068_Gs4.wav" rootNote="84" loNote="84" hiNote="84" volume="1.0" loopEnabled="1" loopStart="84652" loopEnd="254906" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_069_A4.wav" rootNote="85" loNote="85" hiNote="85" volume="1.0" loopEnabled="1" loopStart="90052" loopEnd="267956" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_070_As4.wav" rootNote="86" loNote="86" hiNote="86" volume="1.0" loopEnabled="1" loopStart="87882" loopEnd="264212" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_071_B4.wav" rootNote="87" loNote="87" hiNote="87" volume="1.0" loopEnabled="1" loopStart="86104" loopEnd="257315" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Buzz Bassoon/note_072_C5.wav" rootNote="88" loNote="88" hiNote="127" volume="1.0" loopEnabled="1" loopStart="85036" loopEnd="256185" loopCrossfade="512"/>
+    </group>
+  </groups>
+
+  <effects>
+    <effect type="lowpass" resonance="0.7" frequency="{FX_FILTER_FREQ}"/>
+    <effect type="reverb"  roomSize="0.6" damping="0.5"
+            wetLevel="{FX_REVERB_WET}" dryLevel="1.0" width="0.9"/>
+    <effect type="chorus"  mix="{FX_CHORUS_MIX}" modDepth="0.5" modRate="0.4"/>
+  </effects>
+
+</DecentSampler>

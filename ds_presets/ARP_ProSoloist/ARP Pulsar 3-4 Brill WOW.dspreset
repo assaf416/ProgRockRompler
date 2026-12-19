@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecentSampler pluginVersion="1">
+  <!-- ARP Pro Soloist – ARP Pulsar 3-4 Brill WOW -->
+  <!-- 61 samples, chromatic mapping -->
+
+  <ui width="812" height="375" bgColor="ff0c0d10" bgImage="">
+    <tab name="main">
+      <!-- Title -->
+      <label x="10" y="8" width="400" height="22"
+             text="ARP Pro Soloist  ·  ARP Pulsar 3-4 Brill WOW"
+             textColor="fff2a33a" fontSize="16" fontStyle="bold"/>
+      <!-- ADSR knobs -->
+      <labeled-knob x="20"  y="50" label="Attack"  type="float"
+        minValue="0.0" maxValue="4.0"  value="0.01"
+        parameterName="ENV_ATTACK"  style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="110" y="50" label="Decay"   type="float"
+        minValue="0.0" maxValue="4.0"  value="0.1"
+        parameterName="ENV_DECAY"   style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="200" y="50" label="Sustain" type="float"
+        minValue="0.0" maxValue="1.0"  value="1.0"
+        parameterName="ENV_SUSTAIN" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="290" y="50" label="Release" type="float"
+        minValue="0.0" maxValue="8.0"  value="0.6"
+        parameterName="ENV_RELEASE" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <!-- FX knobs -->
+      <labeled-knob x="430" y="50" label="Reverb"  type="float"
+        minValue="0.0" maxValue="1.0"  value="0.0"
+        parameterName="FX_REVERB_WET" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="520" y="50" label="Chorus"  type="float"
+        minValue="0.0" maxValue="1.0"  value="0.0"
+        parameterName="FX_CHORUS_MIX" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="610" y="50" label="Low Pass" type="float"
+        minValue="200" maxValue="22000" value="22000"
+        parameterName="FX_FILTER_FREQ" style="round_rect" textColor="ffe8e6df" textSize="11"/>
+      <labeled-knob x="700" y="50" label="Volume" type="float"
+        minValue="0.0" maxValue="1.0"  value="0.8"
+        parameterName="MASTER_VOLUME" style="round_rect" textColor="fff2a33a" textSize="11"/>
+    </tab>
+  </ui>
+
+  <groups>
+    <group ampVelTrack="1.0"
+           attack="{ENV_ATTACK}" decay="{ENV_DECAY}"
+           sustain="{ENV_SUSTAIN}" release="{ENV_RELEASE}"
+           volume="{MASTER_VOLUME}">
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_028_E1.wav" rootNote="28" loNote="0" hiNote="29" volume="1.0" loopEnabled="1" loopStart="37694" loopEnd="110884" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_030_Fs1.wav" rootNote="30" loNote="30" hiNote="32" volume="1.0" loopEnabled="1" loopStart="36133" loopEnd="109994" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_034_As1.wav" rootNote="34" loNote="33" hiNote="35" volume="1.0" loopEnabled="1" loopStart="36641" loopEnd="110155" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_036_C2.wav" rootNote="36" loNote="36" hiNote="36" volume="1.0" loopEnabled="1" loopStart="37784" loopEnd="113717" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_037_Cs2.wav" rootNote="37" loNote="37" hiNote="37" volume="1.0" loopEnabled="1" loopStart="39473" loopEnd="118372" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_038_D2.wav" rootNote="38" loNote="38" hiNote="38" volume="1.0" loopEnabled="1" loopStart="37731" loopEnd="110568" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_039_Ds2.wav" rootNote="39" loNote="39" hiNote="39" volume="1.0" loopEnabled="1" loopStart="36221" loopEnd="108954" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_040_E2.wav" rootNote="40" loNote="40" hiNote="40" volume="1.0" loopEnabled="1" loopStart="36852" loopEnd="111536" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_041_F2.wav" rootNote="41" loNote="41" hiNote="41" volume="1.0" loopEnabled="1" loopStart="39876" loopEnd="119704" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_042_Fs2.wav" rootNote="42" loNote="42" hiNote="42" volume="1.0" loopEnabled="1" loopStart="37615" loopEnd="112274" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_043_G2.wav" rootNote="43" loNote="43" hiNote="43" volume="1.0" loopEnabled="1" loopStart="36865" loopEnd="111368" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_044_Gs2.wav" rootNote="44" loNote="44" hiNote="44" volume="1.0" loopEnabled="1" loopStart="37379" loopEnd="112553" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_045_A2.wav" rootNote="45" loNote="45" hiNote="45" volume="1.0" loopEnabled="1" loopStart="37666" loopEnd="114606" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_046_As2.wav" rootNote="46" loNote="46" hiNote="46" volume="1.0" loopEnabled="1" loopStart="37330" loopEnd="111976" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_047_B2.wav" rootNote="47" loNote="47" hiNote="47" volume="1.0" loopEnabled="1" loopStart="39895" loopEnd="115967" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_048_C3.wav" rootNote="48" loNote="48" hiNote="48" volume="1.0" loopEnabled="1" loopStart="38371" loopEnd="111963" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_049_Cs3.wav" rootNote="49" loNote="49" hiNote="49" volume="1.0" loopEnabled="1" loopStart="36530" loopEnd="108493" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_050_D3.wav" rootNote="50" loNote="50" hiNote="50" volume="1.0" loopEnabled="1" loopStart="36901" loopEnd="108140" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_051_Ds3.wav" rootNote="51" loNote="51" hiNote="51" volume="1.0" loopEnabled="1" loopStart="37118" loopEnd="111172" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_052_E3.wav" rootNote="52" loNote="52" hiNote="53" volume="1.0" loopEnabled="1" loopStart="37169" loopEnd="110527" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_055_G3.wav" rootNote="55" loNote="54" hiNote="55" volume="1.0" loopEnabled="1" loopStart="38383" loopEnd="109662" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_056_Gs3.wav" rootNote="56" loNote="56" hiNote="56" volume="1.0" loopEnabled="1" loopStart="35886" loopEnd="107488" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_057_A3.wav" rootNote="57" loNote="57" hiNote="57" volume="1.0" loopEnabled="1" loopStart="36342" loopEnd="109048" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_058_As3.wav" rootNote="58" loNote="58" hiNote="58" volume="1.0" loopEnabled="1" loopStart="37038" loopEnd="109093" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_059_B3.wav" rootNote="59" loNote="59" hiNote="59" volume="1.0" loopEnabled="1" loopStart="36680" loopEnd="110282" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_060_C4.wav" rootNote="60" loNote="60" hiNote="60" volume="1.0" loopEnabled="1" loopStart="36997" loopEnd="112032" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_061_Cs4.wav" rootNote="61" loNote="61" hiNote="62" volume="1.0" loopEnabled="1" loopStart="38206" loopEnd="108994" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_063_Ds4.wav" rootNote="63" loNote="63" hiNote="63" volume="1.0" loopEnabled="1" loopStart="36429" loopEnd="109613" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_064_E4.wav" rootNote="64" loNote="64" hiNote="64" volume="1.0" loopEnabled="1" loopStart="36963" loopEnd="110547" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_065_F4.wav" rootNote="65" loNote="65" hiNote="65" volume="1.0" loopEnabled="1" loopStart="35729" loopEnd="106992" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_066_Fs4.wav" rootNote="66" loNote="66" hiNote="66" volume="1.0" loopEnabled="1" loopStart="36722" loopEnd="109747" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_066_Fs4.wav" rootNote="67" loNote="67" hiNote="67" volume="1.0" loopEnabled="1" loopStart="35108" loopEnd="107754" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_067_G4.wav" rootNote="68" loNote="68" hiNote="68" volume="1.0" loopEnabled="1" loopStart="36013" loopEnd="109959" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_068_Gs4.wav" rootNote="69" loNote="69" hiNote="69" volume="1.0" loopEnabled="1" loopStart="36309" loopEnd="109747" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_068_Gs4.wav" rootNote="70" loNote="70" hiNote="70" volume="1.0" loopEnabled="1" loopStart="36219" loopEnd="109455" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_069_A4.wav" rootNote="71" loNote="71" hiNote="71" volume="1.0" loopEnabled="1" loopStart="37472" loopEnd="108147" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_070_As4.wav" rootNote="72" loNote="72" hiNote="72" volume="1.0" loopEnabled="1" loopStart="37906" loopEnd="109208" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_071_B4.wav" rootNote="73" loNote="73" hiNote="73" volume="1.0" loopEnabled="1" loopStart="35875" loopEnd="109108" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_071_B4.wav" rootNote="74" loNote="74" hiNote="74" volume="1.0" loopEnabled="1" loopStart="36102" loopEnd="109795" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_072_C5.wav" rootNote="75" loNote="75" hiNote="75" volume="1.0" loopEnabled="1" loopStart="36094" loopEnd="108351" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_073_Cs5.wav" rootNote="76" loNote="76" hiNote="76" volume="1.0" loopEnabled="1" loopStart="36566" loopEnd="109005" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_074_D5.wav" rootNote="77" loNote="77" hiNote="77" volume="1.0" loopEnabled="1" loopStart="36553" loopEnd="110033" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_074_D5.wav" rootNote="78" loNote="78" hiNote="78" volume="1.0" loopEnabled="1" loopStart="36008" loopEnd="107932" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_075_Ds5.wav" rootNote="79" loNote="79" hiNote="79" volume="1.0" loopEnabled="1" loopStart="37169" loopEnd="111396" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_076_E5.wav" rootNote="80" loNote="80" hiNote="80" volume="1.0" loopEnabled="1" loopStart="35178" loopEnd="109589" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_076_E5.wav" rootNote="81" loNote="81" hiNote="81" volume="1.0" loopEnabled="1" loopStart="36634" loopEnd="109841" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_077_F5.wav" rootNote="82" loNote="82" hiNote="82" volume="1.0" loopEnabled="1" loopStart="34690" loopEnd="107898" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_077_F5.wav" rootNote="83" loNote="83" hiNote="83" volume="1.0" loopEnabled="1" loopStart="35811" loopEnd="107340" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_078_Fs5.wav" rootNote="84" loNote="84" hiNote="84" volume="1.0" loopEnabled="1" loopStart="36122" loopEnd="108366" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_079_G5.wav" rootNote="85" loNote="85" hiNote="85" volume="1.0" loopEnabled="1" loopStart="35658" loopEnd="106772" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_080_Gs5.wav" rootNote="86" loNote="86" hiNote="86" volume="1.0" loopEnabled="1" loopStart="35674" loopEnd="107859" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_080_Gs5.wav" rootNote="87" loNote="87" hiNote="87" volume="1.0" loopEnabled="1" loopStart="36512" loopEnd="109900" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_081_A5.wav" rootNote="88" loNote="88" hiNote="88" volume="1.0" loopEnabled="1" loopStart="37918" loopEnd="108673" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_082_As5.wav" rootNote="89" loNote="89" hiNote="89" volume="1.0" loopEnabled="1" loopStart="36071" loopEnd="107875" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_082_As5.wav" rootNote="90" loNote="90" hiNote="90" volume="1.0" loopEnabled="1" loopStart="36082" loopEnd="108289" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_084_C6.wav" rootNote="91" loNote="91" hiNote="91" volume="1.0" loopEnabled="1" loopStart="36024" loopEnd="108994" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_090_Fs6.wav" rootNote="92" loNote="92" hiNote="92" volume="1.0" loopEnabled="1" loopStart="36642" loopEnd="109792" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_091_G6.wav" rootNote="93" loNote="93" hiNote="93" volume="1.0" loopEnabled="1" loopStart="34560" loopEnd="108018" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_093_A6.wav" rootNote="94" loNote="94" hiNote="94" volume="1.0" loopEnabled="1" loopStart="37882" loopEnd="110280" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_095_B6.wav" rootNote="95" loNote="95" hiNote="95" volume="1.0" loopEnabled="1" loopStart="36747" loopEnd="110075" loopCrossfade="512"/>
+      <sample path="../../sf2_wav/ARP_ProSoloist/ARP Pulsar 3-4 Brill WOW/note_096_C7.wav" rootNote="96" loNote="96" hiNote="127" volume="1.0" loopEnabled="1" loopStart="35895" loopEnd="107728" loopCrossfade="512"/>
+    </group>
+  </groups>
+
+  <effects>
+    <effect type="lowpass" resonance="0.7" frequency="{FX_FILTER_FREQ}"/>
+    <effect type="reverb"  roomSize="0.6" damping="0.5"
+            wetLevel="{FX_REVERB_WET}" dryLevel="1.0" width="0.9"/>
+    <effect type="chorus"  mix="{FX_CHORUS_MIX}" modDepth="0.5" modRate="0.4"/>
+  </effects>
+
+</DecentSampler>
